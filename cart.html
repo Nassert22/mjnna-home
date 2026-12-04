@@ -127,10 +127,10 @@ header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bott
 .line .total small{font-size:12px;font-weight:600}
 
 /* ملخص الطلب */
-.summary{position:sticky;top:148px;border:1px solid var(--mist);border-radius:var(--r-tile);padding:22px;display:grid;gap:16px}
+.summary{position:sticky;top:148px;border:1px solid var(--mist);border-radius:var(--r-tile);padding:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 .summary h2{margin:0;font-size:18px}
 .coupon{display:flex;gap:8px}
-.coupon input{flex:1;min-width:0;height:44px;border:1.5px solid var(--mist);border-radius:12px;padding-inline:14px;font:inherit;outline:0}
+.coupon input{flex:1;min-width:0;width:0;height:44px;border:1.5px solid var(--mist);border-radius:12px;padding-inline:14px;font:inherit;outline:0}
 .coupon input:focus{border-color:var(--teal-700)}
 .coupon button{height:44px;border:1.5px solid var(--teal-900);background:var(--paper);color:var(--teal-900);border-radius:12px;padding-inline:16px;font-weight:600}
 .coupon button:hover{background:var(--mint-50)}
