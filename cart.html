@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سلة التسوق | مجنة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-900:#17474f;
+  --teal-700:#1f6b73;
+  --mint:#2ecea0;
+  --mint-soft:#6dddbd;
+  --mint-50:#e8f8f2;
+  --ink:#151515;
+  --graphite:#4d4d4d;
+  --slate:#6b6b6b;
+  --mist:#e5e7eb;
+  --bone:#f3f4f5;
+  --paper:#ffffff;
+  --sale:#c8372d;
+  --r-card:16px; --r-tile:20px; --r-pill:999px;
+  --max:1280px; --gutter:24px;
+  --font:'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--teal-700);outline-offset:2px;border-radius:6px}
+svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
+
+/* ===== شريط الإعلان ===== */
+.announce{background:var(--mint);color:#0b2e2a;font-size:13px;font-weight:500}
+.announce .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.announce p{margin:0;display:flex;align-items:center;gap:8px}
+.announce nav{display:flex;gap:20px}
+.announce nav a{display:flex;align-items:center;gap:6px}
+.announce svg.lucide{width:16px;height:16px}
+
+/* ===== الهيدر ===== */
+header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--mist)}
+.head-row{display:flex;align-items:center;gap:24px;min-height:76px}
+.logo{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:14px;background:var(--teal-900)}
+.logo img{width:40px;height:auto}
+.search{flex:1;display:flex;align-items:center;height:48px;border:1.5px solid var(--teal-900);border-radius:var(--r-pill);overflow:hidden;background:var(--paper)}
+.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;padding-inline:20px;height:100%;background:transparent}
+.search input::placeholder{color:var(--slate)}
+.search button{height:100%;border:0;background:var(--teal-900);color:#fff;padding-inline:22px;display:flex;align-items:center;gap:8px;font-weight:500}
+.actions{display:flex;align-items:center;gap:6px}
+.act{display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:500;position:relative}
+.act:hover{background:var(--bone)}
+.act svg.lucide{width:22px;height:22px}
+.count{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--mint);color:#0b2e2a;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.count[data-n="0"]{display:none}
+.cat-nav{border-top:1px solid var(--mist)}
+.cat-nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-height:48px}
+.cat-nav .wrap::-webkit-scrollbar{display:none}
+.cat-nav a{white-space:nowrap;padding:6px 12px;border-radius:var(--r-pill);font-size:14px;font-weight:500;color:var(--graphite)}
+.cat-nav a:hover{background:var(--bone);color:var(--ink)}
+.cat-nav a.all{background:var(--teal-900);color:#fff;display:flex;align-items:center;gap:6px}
+
+/* ===== أزرار ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding-inline:26px;border-radius:var(--r-pill);font-weight:600;font-size:15px;border:1.5px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn-mint{background:var(--mint);color:#0b2e2a}
+.btn-mint:hover{background:var(--mint-soft)}
+.btn-dark{background:var(--teal-900);color:#fff}
+.btn-dark:hover{background:var(--teal-700)}
+.btn-line{border-color:var(--mist);background:var(--paper)}
+.btn-line:hover{border-color:var(--ink)}
+
+
+/* ===== رأس الصفحة وخطوات الطلب ===== */
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px}
+.page-head h1{margin:0;font-size:28px;line-height:1.3}
+.page-head h1 span{font-size:16px;font-weight:500;color:var(--slate);margin-inline-start:6px}
+.steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--slate)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li+li::before{content:"";width:28px;height:1.5px;background:var(--mist)}
+.steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--mist);font-size:12.5px;font-weight:600}
+.steps .on{color:var(--ink);font-weight:600}
+.steps .on b{background:var(--teal-900);border-color:var(--teal-900);color:#fff}
+
+/* ===== التخطيط ===== */
+.cart-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;margin-top:24px;align-items:start}
+
+/* شريط التوصيل المجاني */
+.ship-bar{border:1px solid var(--mist);border-radius:var(--r-card);padding:16px 18px;display:grid;gap:10px}
+.ship-bar p{margin:0;display:flex;align-items:center;gap:10px;font-size:14px}
+.ship-bar p svg.lucide{color:var(--teal-700)}
+.ship-bar p b{font-weight:700}
+.ship-bar.done{background:var(--mint-50);border-color:#cfeee2}
+.track{height:8px;border-radius:4px;background:var(--bone);overflow:hidden}
+.track i{display:block;height:100%;border-radius:4px;background:var(--mint);transition:width .35s}
+
+/* مجموعات البائعين */
+.groups{display:grid;gap:16px;margin-top:16px}
+.group{border:1px solid var(--mist);border-radius:var(--r-card);overflow:hidden}
+.group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--bone);font-size:13.5px}
+.group-head span{display:flex;align-items:center;gap:8px;color:var(--graphite)}
+.group-head b{color:var(--ink);font-weight:600}
+.group-head svg.lucide{width:18px;height:18px;color:var(--teal-700)}
+.group-head small{color:var(--slate)}
+
+.line{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;padding:18px;align-items:start}
+.line+.line{border-top:1px solid var(--mist)}
+.line .ph{width:104px;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bone)}
+.line .ph img{width:100%;height:100%;object-fit:cover}
+.line h3{margin:0;font-size:15px;font-weight:600;line-height:1.45}
+.line h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.line .opts{margin:4px 0 0;font-size:13px;color:var(--slate)}
+.line .unit{margin:6px 0 0;font-size:13px;color:var(--graphite)}
+.line .unit s{color:var(--slate);margin-inline-start:6px}
+.line .tools{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;height:38px;border:1.5px solid var(--mist);border-radius:var(--r-pill);overflow:hidden}
+.qty button{width:36px;height:100%;border:0;background:none;display:grid;place-items:center}
+.qty button:hover{background:var(--bone)}
+.qty button:disabled{opacity:.35;cursor:default;background:none}
+.qty button svg.lucide{width:16px;height:16px}
+.qty output{min-width:24px;text-align:center;font-weight:600;font-size:14px}
+.link-btn{border:0;background:none;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--graphite);display:inline-flex;align-items:center;gap:6px}
+.link-btn:hover{background:var(--bone);color:var(--ink)}
+.link-btn svg.lucide{width:16px;height:16px}
+.link-btn.danger:hover{color:var(--sale);background:#fff5f4}
+.line .total{font-weight:700;font-size:16px;white-space:nowrap}
+.line .total small{font-size:12px;font-weight:600}
+
+/* ملخص الطلب */
+.summary{position:sticky;top:148px;border:1px solid var(--mist);border-radius:var(--r-tile);padding:22px;display:grid;gap:16px}
+.summary h2{margin:0;font-size:18px}
+.coupon{display:flex;gap:8px}
+.coupon input{flex:1;min-width:0;height:44px;border:1.5px solid var(--mist);border-radius:12px;padding-inline:14px;font:inherit;outline:0}
+.coupon input:focus{border-color:var(--teal-700)}
+.coupon button{height:44px;border:1.5px solid var(--teal-900);background:var(--paper);color:var(--teal-900);border-radius:12px;padding-inline:16px;font-weight:600}
+.coupon button:hover{background:var(--mint-50)}
+.coupon-msg{margin:-8px 0 0;font-size:12.5px;color:var(--sale);min-height:0}
+.coupon-msg:empty{display:none}
+.rows{margin:0;display:grid;gap:10px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows dt{color:var(--graphite)}
+.rows dd{margin:0;font-weight:600}
+.rows .free{color:#13795b}
+.rows .save dd{color:var(--sale)}
+.grand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px;border-top:1px solid var(--mist)}
+.grand span{font-weight:600}
+.grand b{font-size:24px}
+.grand b small{font-size:14px}
+.vat{margin:-10px 0 0;font-size:12.5px;color:var(--slate)}
+.summary .btn{width:100%}
+.pay{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pay span{font-size:11.5px;font-weight:600;color:var(--graphite);border:1px solid var(--mist);border-radius:6px;padding:3px 8px}
+.secure{margin:0;font-size:12.5px;color:var(--slate);display:flex;align-items:center;justify-content:center;gap:6px}
+.secure svg.lucide{width:16px;height:16px;color:var(--teal-700)}
+.back{justify-self:center;font-size:14px;font-weight:600;color:var(--teal-700);display:inline-flex;align-items:center;gap:4px}
+.back:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* السلة الفاضية */
+.empty{display:none;text-align:center;padding:56px 20px;border:1px dashed var(--mist);border-radius:var(--r-tile);margin-top:24px}
+.empty .ic{width:72px;height:72px;border-radius:50%;background:var(--mint-50);color:var(--teal-900);display:grid;place-items:center;margin:0 auto 16px}
+.empty .ic svg.lucide{width:32px;height:32px}
+.empty h2{margin:0 0 6px;font-size:22px}
+.empty p{margin:0 0 20px;color:var(--slate)}
+body.is-empty .cart-layout{display:none}
+body.is-empty .empty{display:block}
+
+/* قد يعجبك */
+section.block{margin-top:64px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sec-head h2{margin:0;font-size:24px;line-height:1.3;font-weight:700}
+.sec-head p{margin:4px 0 0;color:var(--slate);font-size:14px}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+.card{display:flex;flex-direction:column;gap:10px;position:relative}
+.card .ph{aspect-ratio:1;border-radius:var(--r-card);overflow:hidden;background:var(--bone)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover img{transform:scale(1.05)}
+.card .seller{font-size:12px;color:var(--slate)}
+.card h3{margin:0;font-size:14.5px;font-weight:500;line-height:1.45}
+.card .pr{font-weight:700;font-size:16px}
+.card .pr small{font-size:12px;font-weight:600}
+.card .add{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card .add:hover{background:var(--mint)}
+.card .add svg.lucide{width:18px;height:18px}
+.card .in{position:absolute;top:10px;inset-inline-end:10px;height:30px;border-radius:var(--r-pill);background:var(--teal-900);color:#fff;font-size:12px;font-weight:600;padding-inline:10px;display:flex;align-items:center;gap:4px}
+.card .in svg.lucide{width:14px;height:14px}
+
+/* شريط الدفع السفلي (جوال) */
+.sticky-pay{display:none}
+
+/* ===== الفوتر ===== */
+footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px;padding-block:48px 32px}
+.foot>*{min-width:0}
+.foot h3{margin:0 0 14px;color:#fff;font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot .about img{height:52px;width:auto;margin-bottom:14px}
+.foot .about p{margin:0;font-size:14px;max-width:34ch}
+.news{display:flex;height:46px;border-radius:var(--r-pill);background:#fff;overflow:hidden;margin-top:6px}
+.news input{flex:1;min-width:0;width:0;border:0;outline:0;font:inherit;padding-inline:16px;color:var(--ink)}
+.news button{border:0;background:var(--mint);color:#0b2e2a;font-weight:600;padding-inline:18px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-block:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:10px 18px;font-size:14px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg.lucide{color:var(--mint)}
+
+
+.toast.show{pointer-events:auto}
+.toast button{border:0;background:none;color:var(--mint);font-weight:700;padding:0 4px;margin-inline-start:4px}
+
+/* ===== متجاوب ===== */
+@media (max-width:1100px){
+  .cart-layout{grid-template-columns:minmax(0,1fr) 340px;gap:24px}
+}
+@media (max-width:900px){
+  :root{--gutter:16px}
+  .cart-layout{grid-template-columns:1fr}
+  .summary{position:static}
+  .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot{grid-template-columns:1fr 1fr}
+  .act .lbl{display:none}
+}
+@media (max-width:640px){
+  .announce nav{display:none}
+  .announce .wrap{justify-content:center}
+  .head-row{flex-wrap:wrap;gap:8px 12px;padding-block:10px;min-height:0}
+  header.site{position:static}
+  .logo{order:1;width:44px;height:44px;border-radius:12px}
+  .logo img{width:32px}
+  .actions{order:2;margin-inline-start:auto}
+  .search{order:3;flex-basis:100%;height:44px}
+  .search button span{display:none}
+  .search button{padding-inline:16px}
+  .act{padding:8px}
+  .act.acc-link{display:none}
+  .page-head{margin-top:20px}
+  .page-head h1{font-size:22px}
+  .steps{font-size:12.5px;gap:6px}
+  .steps li+li::before{width:14px}
+  .steps b{width:22px;height:22px;font-size:11.5px}
+  .line{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:14px}
+  .line .ph{width:84px}
+  .line .total{grid-column:2;grid-row:1;justify-self:end;align-self:start;display:none}
+  .line .tools{grid-column:1/-1;margin-top:0}
+  .line .tools .qty{margin-inline-end:auto}
+  .line .mob-total{display:block}
+  .group-head{padding:10px 14px}
+  .summary{padding:18px}
+  section.block{margin-top:44px}
+  .sec-head h2{font-size:20px}
+  .sec-head p{display:none}
+  .foot{grid-template-columns:1fr;gap:24px}
+  .sticky-pay{display:flex;align-items:center;gap:12px;position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--mist);padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom))}
+  body.is-empty .sticky-pay{display:none}
+  .sticky-pay .p{line-height:1.2}
+  .sticky-pay .p b{display:block;font-size:18px}
+  .sticky-pay .p span{font-size:12px;color:var(--slate)}
+  .sticky-pay .btn{flex:1;height:46px}
+  footer.site{padding-bottom:72px}
+  .toast{bottom:88px}
+}
+.mob-total{display:none;margin:6px 0 0;font-weight:700;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <p><i data-lucide="truck"></i> توصيل لجميع مناطق المملكة · دفع آمن</p>
+    <nav aria-label="روابط سريعة">
+      <a href="index.html#seller"><i data-lucide="store"></i> سجّل كتاجر</a>
+      <a href="#"><i data-lucide="headphones"></i> المساعدة</a>
+      <a href="#">SAR · العربية</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap head-row">
+    <a class="logo" href="index.html"><img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة - الرئيسية" width="40" height="33"></a>
+    <form class="search" role="search" onsubmit="event.preventDefault()">
+      <label class="sr" for="q">ابحث في أزياء مجنة</label>
+      <input id="q" type="search" placeholder="ابحث عن فستان، حذاء، حقيبة، ساعة…">
+      <button type="submit"><i data-lucide="search"></i><span>بحث</span></button>
+    </form>
+    <div class="actions">
+      <a class="act acc-link" href="#"><i data-lucide="user"></i><span class="lbl">دخول / تسجيل</span></a>
+      <a class="act" href="#" aria-label="المفضلة"><i data-lucide="heart"></i><span class="count" id="wishCount" data-n="0">0</span></a>
+      <a class="act" href="cart.html" aria-label="السلة" aria-current="page"><i data-lucide="shopping-bag"></i><span class="lbl">السلة</span><span class="count" id="cartCount" data-n="0">0</span></a>
+    </div>
+  </div>
+  <nav class="cat-nav" aria-label="الأقسام">
+    <div class="wrap">
+      <a class="all" href="index.html#cats"><i data-lucide="menu"></i> كل الأقسام</a>
+      <a href="index.html#women">نسائي</a>
+      <a href="index.html#men">رجالي</a>
+      <a href="index.html#kids">أطفال</a>
+      <a href="#">ملابس</a>
+      <a href="#">أحذية</a>
+      <a href="#">حقائب</a>
+      <a href="#">ساعات</a>
+      <a href="#">مجوهرات</a>
+      <a href="#">نظارات</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>سلة التسوق <span id="headCount"></span></h1>
+    <ol class="steps" aria-label="خطوات الطلب">
+      <li class="on" aria-current="step"><b>1</b> السلة</li>
+      <li><b>2</b> الشحن</li>
+      <li><b>3</b> الدفع</li>
+    </ol>
+  </div>
+
+  <div class="cart-layout">
+    <div>
+      <div class="ship-bar" id="shipBar">
+        <p id="shipMsg"></p>
+        <div class="track" aria-hidden="true"><i id="shipTrack"></i></div>
+      </div>
+      <div class="groups" id="groups"></div>
+    </div>
+
+    <aside class="summary" aria-labelledby="sum-h">
+      <h2 id="sum-h">ملخص الطلب</h2>
+      <form class="coupon" id="couponForm">
+        <label class="sr" for="coupon">كود الخصم</label>
+        <input id="coupon" type="text" placeholder="عندك كود خصم؟" autocomplete="off">
+        <button type="submit">تطبيق</button>
+      </form>
+      <p class="coupon-msg" id="couponMsg" role="alert"></p>
+      <dl class="rows">
+        <div><dt>المجموع (<span id="sumCount">0</span> قطع)</dt><dd id="sumSub">0 ر.س</dd></div>
+        <div class="save" id="saveRow"><dt>وفّرتِ</dt><dd id="sumSave">0 ر.س</dd></div>
+        <div><dt>التوصيل</dt><dd id="sumShip">0 ر.س</dd></div>
+      </dl>
+      <div class="grand"><span>الإجمالي</span><b id="sumTotal">0 <small>ر.س</small></b></div>
+      <p class="vat" id="sumVat"></p>
+      <a class="btn btn-mint" href="#" id="checkout"><i data-lucide="lock"></i> إتمام الطلب</a>
+      <div class="pay" aria-label="طرق الدفع"><span>مدى</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span></div>
+      <p class="secure"><i data-lucide="shield-check"></i> بياناتك محمية وعملية الدفع مشفّرة</p>
+      <a class="back" href="index.html"><i data-lucide="arrow-right"></i> كمّلي التسوق</a>
+    </aside>
+  </div>
+
+  <div class="empty" id="empty">
+    <div class="ic"><i data-lucide="shopping-bag"></i></div>
+    <h2>سلتك فاضية</h2>
+    <p>تصفّحي الأقسام وأضيفي اللي يعجبك.</p>
+    <a class="btn btn-dark" href="index.html">ابدئي التسوق</a>
+  </div>
+
+  <section class="block" aria-labelledby="more-h">
+    <div class="sec-head">
+      <div><h2 id="more-h">قد يعجبك أيضًا</h2><p>قطع تكمّل اللي في سلتك</p></div>
+      <a class="link-more" href="index.html#women">كل النسائي <i data-lucide="arrow-left"></i></a>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
+</main>
+
+<div class="sticky-pay" id="stickyPay">
+  <div class="p"><b id="stickyTotal">0 ر.س</b><span>شامل الضريبة</span></div>
+  <a class="btn btn-mint" href="#" id="checkout2">إتمام الطلب</a>
+</div>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="about">
+      <img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة">
+      <p>وجهتك للأزياء والإكسسوارات للرجال والنساء والأطفال، من بائعين مختلفين في مكان واحد.</p>
+    </div>
+    <div>
+      <h3>معلومات</h3>
+      <ul><li><a href="#">من نحن</a></li><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">سياسة الاسترجاع</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">أسئلة عامة</a></li></ul>
+    </div>
+    <div>
+      <h3>حسابي</h3>
+      <ul><li><a href="#">حسابي</a></li><li><a href="#">الطلبات</a></li><li><a href="#">التحميلات</a></li><li><a href="#">المسترجعات</a></li><li><a href="index.html#seller">سجّل كتاجر</a></li></ul>
+    </div>
+    <div>
+      <h3>وصلتك الإطلالات الجديدة أولًا</h3>
+      <p style="margin:0;font-size:14px">اشترك في نشرتنا البريدية لتصلك أحدث الأزياء والعروض.</p>
+      <form class="news" onsubmit="event.preventDefault();toast('تم الاشتراك، شكرًا لك')">
+        <label class="sr" for="em">البريد الإلكتروني</label>
+        <input id="em" type="email" placeholder="بريدك الإلكتروني" required>
+        <button type="submit">اشترك</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 مجنة. جميع الحقوق محفوظة.</span>
+    <span>الأسعار شاملة ضريبة القيمة المضافة</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="check-circle-2"></i><span></span><button type="button" id="undo" hidden>تراجع</button></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="store.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const icons = () => window.lucide && lucide.createIcons();
+let cart = getCart();
+let lastRemoved = null;
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(){
+  const count = cartCountOf(cart);
+  document.body.classList.toggle('is-empty', cart.length === 0);
+  $('headCount').textContent = count ? '(' + count + ')' : '';
+
+  // تجميع حسب البائع
+  const groups = {};
+  cart.forEach((l, i) => { const s = CATALOG[l.id].seller; (groups[s] = groups[s] || []).push([l, i]); });
+  $('groups').innerHTML = Object.entries(groups).map(([seller, lines]) => `
+    <section class="group" aria-label="منتجات ${esc(seller)}">
+      <div class="group-head"><span><i data-lucide="store"></i> يُباع من <b>${esc(seller)}</b></span><small>يُشحن خلال يوم عمل</small></div>
+      ${lines.map(([l, i]) => {
+        const p = CATALOG[l.id];
+        const opts = [l.color && 'اللون: ' + l.color, l.size && 'الحجم: ' + l.size].filter(Boolean).join(' · ');
+        return `<article class="line">
+          <a class="ph" href="${p.href}"><img src="${p.img}" alt="${esc(p.name)}"></a>
+          <div>
+            <h3><a href="${p.href}">${esc(p.name)}</a></h3>
+            ${opts ? `<p class="opts">${esc(opts)}</p>` : ''}
+            <p class="unit">${sar(p.price)} ر.س للقطعة${p.old ? `<s>${sar(p.old)} ر.س</s>` : ''}</p>
+            <p class="mob-total">${sar(p.price * l.qty)} ر.س</p>
+          </div>
+          <span class="total">${sar(p.price * l.qty)} <small>ر.س</small></span>
+          <div class="tools">
+            <div class="qty" role="group" aria-label="كمية ${esc(p.name)}">
+              <button type="button" data-q="${i}" data-d="1" aria-label="زيادة" ${l.qty >= MAX_QTY ? 'disabled' : ''}><i data-lucide="plus"></i></button>
+              <output aria-live="polite">${l.qty}</output>
+              <button type="button" data-q="${i}" data-d="-1" aria-label="تقليل" ${l.qty <= 1 ? 'disabled' : ''}><i data-lucide="minus"></i></button>
+            </div>
+            <button type="button" class="link-btn" data-later="${i}"><i data-lucide="heart"></i> نقل للمفضلة</button>
+            <button type="button" class="link-btn danger" data-rm="${i}"><i data-lucide="trash-2"></i> حذف</button>
+          </div>
+        </article>`;
+      }).join('')}
+    </section>`).join('');
+
+  // الحساب
+  const sub = cart.reduce((s, l) => s + CATALOG[l.id].price * l.qty, 0);
+  const save = cart.reduce((s, l) => s + ((CATALOG[l.id].old || CATALOG[l.id].price) - CATALOG[l.id].price) * l.qty, 0);
+  const ship = sub >= FREE_SHIP || sub === 0 ? 0 : SHIP_FEE;
+  const total = sub + ship;
+  $('sumCount').textContent = count;
+  $('sumSub').textContent = sar(sub) + ' ر.س';
+  $('saveRow').hidden = !save;
+  $('sumSave').textContent = '- ' + sar(save) + ' ر.س';
+  $('sumShip').textContent = ship ? sar(ship) + ' ر.س' : 'مجاني';
+  $('sumShip').className = ship ? '' : 'free';
+  $('sumTotal').innerHTML = sar(total) + ' <small>ر.س</small>';
+  $('sumVat').textContent = 'شامل ضريبة القيمة المضافة (' + sar(Math.round(total * 15 / 115 * 100) / 100) + ' ر.س)';
+  $('stickyTotal').textContent = sar(total) + ' ر.س';
+
+  const left = FREE_SHIP - sub;
+  $('shipBar').classList.toggle('done', left <= 0);
+  $('shipMsg').innerHTML = left <= 0
+    ? '<i data-lucide="party-popper"></i> <span>توصيلك <b>مجاني</b> على هذا الطلب</span>'
+    : `<i data-lucide="truck"></i> <span>باقي <b>${sar(left)} ر.س</b> وتحصلين على توصيل مجاني</span>`;
+  $('shipTrack').style.width = Math.min(100, sub / FREE_SHIP * 100) + '%';
+
+  // قد يعجبك
+  const inCart = new Set(cart.map(l => l.id));
+  $('rail').innerHTML = Object.entries(CATALOG).filter(([id]) => id !== 'bag').map(([id, p]) => `
+    <article class="card">
+      <a href="${p.href}" class="ph"><img loading="lazy" src="${p.img}" alt="${esc(p.name)}"></a>
+      ${inCart.has(id)
+        ? `<span class="in"><i data-lucide="check"></i> في السلة</span>`
+        : `<button class="add" type="button" data-add="${id}" aria-label="أضيفي ${esc(p.name)} إلى السلة"><i data-lucide="plus"></i></button>`}
+      <span class="seller">${esc(p.seller)}</span>
+      <h3><a href="${p.href}">${esc(p.name)}</a></h3>
+      <span class="pr">${sar(p.price)} <small>ر.س</small></span>
+    </article>`).join('');
+
+  saveCart(cart);
+  icons();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.q !== undefined){
+    const l = cart[+b.dataset.q];
+    l.qty = Math.max(1, Math.min(MAX_QTY, l.qty + +b.dataset.d));
+    render();
+  } else if (b.dataset.rm !== undefined || b.dataset.later !== undefined){
+    const i = +(b.dataset.rm ?? b.dataset.later);
+    lastRemoved = {line: cart[i], at: i};
+    cart.splice(i, 1);
+    render();
+    toast(b.dataset.later !== undefined ? 'نُقلت إلى المفضلة' : 'حُذف المنتج من السلة', true);
+  } else if (b.dataset.add){
+    cart = addToCart({id: b.dataset.add}, 1);
+    render();
+    toast('تمت الإضافة إلى السلة');
+  }
+});
+$('undo').onclick = () => {
+  if (!lastRemoved) return;
+  cart.splice(lastRemoved.at, 0, lastRemoved.line);
+  lastRemoved = null;
+  render();
+  toast('رجّعناه للسلة');
+};
+$('couponForm').onsubmit = e => {
+  e.preventDefault();
+  const v = $('coupon').value.trim();
+  $('couponMsg').textContent = v ? 'هذا الكود غير صالح أو منتهي.' : 'اكتبي كود الخصم أولًا.';
+};
+['checkout','checkout2'].forEach(id => $(id).onclick = e => { e.preventDefault(); toast('ننقلك لخطوة الشحن…'); });
+
+const toastEl = $('toast');
+let tt;
+function toast(msg, withUndo){
+  toastEl.querySelector('span').textContent = msg;
+  $('undo').hidden = !withUndo;
+  toastEl.classList.add('show'); clearTimeout(tt);
+  tt = setTimeout(() => toastEl.classList.remove('show'), withUndo ? 4000 : 2200);
+}
+render();
+</script>
+</body>
+</html>
