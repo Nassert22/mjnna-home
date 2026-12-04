@@ -1,10 +1,10 @@
 // سلة مشتركة بين صفحات مجنة (محفوظة في المتصفح)
 const CATALOG = {
   bag:     {name:'حقيبة يد جلد بقفل ذهبي',      price:349, old:429, img:'img/bag-front.jpg', href:'product.html'},
-  watch:   {name:'ساعة نسائية بسوار ذهبي',       price:289, img:'img/w-watches.jpg', href:'#'},
-  jewelry: {name:'طقم سلسال وأقراط بلون ذهبي',   price:159, img:'img/w-jewelry.jpg', href:'#'},
-  shoes:   {name:'حذاء نسائي بكعب متوسط',        price:219, img:'img/w-shoes.jpg',   href:'#'},
-  eyewear: {name:'نظارة شمسية نسائية',           price:129, img:'img/w-eyewear.jpg', href:'#'}
+  watch:   {name:'ساعة نسائية بسوار ذهبي',       price:289, img:'img/w-watches.jpg', href:'product.html'},
+  jewelry: {name:'طقم سلسال وأقراط بلون ذهبي',   price:159, img:'img/w-jewelry.jpg', href:'product.html'},
+  shoes:   {name:'حذاء نسائي بكعب متوسط',        price:219, img:'img/w-shoes.jpg',   href:'product.html'},
+  eyewear: {name:'نظارة شمسية نسائية',           price:129, img:'img/w-eyewear.jpg', href:'product.html'}
 };
 const CART_KEY = 'mjnna-cart';
 const FREE_SHIP = 300, SHIP_FEE = 25, MAX_QTY = 5;
