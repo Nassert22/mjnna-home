@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجنة | أزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens — مبنية على نظام 2.AG (Deep Teal + Mint) ومربعات الأقسام من Google Holiday 100 ===== */
+:root{
+  --teal-900:#17474f;      /* لون هيكلي: الهيرو، الأقسام الداكنة، الفوتر */
+  --teal-700:#1f6b73;
+  --mint:#2ecea0;          /* لون الفعل: أزرار مهمة، شارات، شريط الإعلان */
+  --mint-soft:#6dddbd;
+  --mint-50:#e8f8f2;
+  --ink:#151515;
+  --graphite:#4d4d4d;
+  --slate:#6b6b6b;
+  --mist:#e5e7eb;
+  --bone:#f3f4f5;
+  --paper:#ffffff;
+  --sale:#c8372d;
+  /* ألوان مربعات الأقسام */
+  --t-butter:#ffedb8; --t-mint:#c9ecd6; --t-powder:#d2e3fc; --t-sky:#e8f0fe;
+  --t-peach:#f8d5c0; --t-lilac:#e3d2ed; --t-pink:#fcd3da; --t-sand:#f2e6cf;
+  --r-card:16px; --r-tile:20px; --r-pill:999px;
+  --max:1280px; --gutter:24px;
+  --font:'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--teal-700);outline-offset:2px;border-radius:6px}
+svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
+
+/* ===== شريط الإعلان ===== */
+.announce{background:var(--mint);color:#0b2e2a;font-size:13px;font-weight:500}
+.announce .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.announce p{margin:0;display:flex;align-items:center;gap:8px}
+.announce nav{display:flex;gap:20px}
+.announce nav a{display:flex;align-items:center;gap:6px}
+.announce svg.lucide{width:16px;height:16px}
+
+/* ===== الهيدر ===== */
+header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--mist)}
+.head-row{display:flex;align-items:center;gap:24px;min-height:76px}
+/* شعار مجنة الأصلي أبيض، فنضعه داخل مربع بلون الهوية */
+.logo{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:14px;background:var(--teal-900)}
+.logo img{width:40px;height:auto}
+.search{flex:1;display:flex;align-items:center;height:48px;border:1.5px solid var(--teal-900);border-radius:var(--r-pill);overflow:hidden;background:var(--paper)}
+.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;padding-inline:20px;height:100%;background:transparent}
+.search input::placeholder{color:var(--slate)}
+.search button{height:100%;border:0;background:var(--teal-900);color:#fff;padding-inline:22px;display:flex;align-items:center;gap:8px;font-weight:500}
+.actions{display:flex;align-items:center;gap:6px}
+.act{display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:500;position:relative}
+.act:hover{background:var(--bone)}
+.act svg.lucide{width:22px;height:22px}
+.count{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--mint);color:#0b2e2a;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.count[data-n="0"]{display:none}
+
+.cat-nav{border-top:1px solid var(--mist)}
+.cat-nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-height:48px}
+.cat-nav .wrap::-webkit-scrollbar{display:none}
+.cat-nav a{white-space:nowrap;padding:6px 12px;border-radius:var(--r-pill);font-size:14px;font-weight:500;color:var(--graphite)}
+.cat-nav a:hover{background:var(--bone);color:var(--ink)}
+.cat-nav a.all{background:var(--teal-900);color:#fff;display:flex;align-items:center;gap:6px}
+.cat-nav a.hot{color:var(--sale)}
+
+/* ===== الهيرو ===== */
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.hero-main{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-tile);overflow:hidden;min-height:440px}
+.hero-copy{background:var(--teal-900);color:#fff;padding:40px 40px;display:flex;flex-direction:column;justify-content:center;gap:14px;container-type:inline-size}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mint-soft);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--mint)}
+.hero-copy h1{margin:0;font-size:min(32px,9.3cqi);line-height:1.3;font-weight:700;text-wrap:balance}
+.hero-copy h1 span{display:block;white-space:nowrap}
+.hero-copy p{margin:0;color:#cfe3e0;font-size:14.5px;max-width:36ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding-inline:26px;border-radius:var(--r-pill);font-weight:600;font-size:15px;border:1.5px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn-mint{background:var(--mint);color:#0b2e2a}
+.btn-mint:hover{background:var(--mint-soft)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--teal-900);color:#fff}
+.btn-dark:hover{background:var(--teal-700)}
+.hero-stage{background:var(--bone);position:relative;display:grid;place-items:center;overflow:hidden}
+.collage{position:absolute;inset:0;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:12px}
+.collage a{position:relative;border-radius:14px;overflow:hidden;background:var(--mist)}
+.collage .c1{grid-row:span 2}
+.collage img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.collage .c1 img{object-position:50% 20%}
+.collage .c2 img{object-position:50% 35%}
+.collage .c3 img{object-position:50% 30%}
+.collage a:hover img{transform:scale(1.04)}
+.collage span{position:absolute;top:10px;inset-inline-start:10px;background:var(--paper);color:var(--ink);border-radius:var(--r-pill);padding:4px 12px;font-size:13px;font-weight:600}
+
+.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.promo{border-radius:var(--r-tile);padding:24px;display:grid;grid-template-columns:1fr 42%;align-items:center;gap:8px;overflow:hidden;transition:transform .2s}
+.promo:hover{transform:translateY(-2px)}
+.promo h2{margin:0 0 4px;font-size:20px;line-height:1.35}
+.promo p{margin:0 0 12px;font-size:13px;color:var(--graphite)}
+.promo .more{font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:4px;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.promo .more svg.lucide{width:16px;height:16px}
+.promo img{mix-blend-mode:multiply;width:100%;aspect-ratio:1;object-fit:contain}
+.p-pink{background:var(--t-pink)}
+.p-sand{background:var(--t-sand)}
+.promo.photo img{mix-blend-mode:normal;object-fit:cover;border-radius:14px}
+
+/* ===== شريط الثقة ===== */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:1px solid var(--mist);border-radius:var(--r-card)}
+.trust div{display:flex;align-items:center;gap:12px;padding:16px 20px}
+.trust div+div{border-inline-start:1px solid var(--mist)}
+.trust .ic{width:42px;height:42px;border-radius:50%;background:var(--mint-50);color:var(--teal-900);display:grid;place-items:center;flex:none}
+.trust b{display:block;font-size:14px;font-weight:600}
+.trust span{font-size:12.5px;color:var(--slate)}
+
+/* ===== عناوين الأقسام ===== */
+section.block{margin-top:56px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sec-head h2{margin:0;font-size:26px;line-height:1.3;font-weight:700}
+.sec-head p{margin:4px 0 0;color:var(--slate);font-size:14px}
+.sec-tools{display:flex;align-items:center;gap:8px;flex:none}
+.link-more{font-weight:600;font-size:14px;color:var(--teal-700);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.link-more:hover{text-decoration:underline;text-underline-offset:4px}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--mist);background:var(--paper);display:grid;place-items:center}
+.arrow:hover{border-color:var(--ink)}
+.arrow:disabled{opacity:.35;cursor:default;border-color:var(--mist)}
+
+/* ===== الأقسام: دوائر بالصور ===== */
+.cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:18px 14px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.cat .ph{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bone);outline:1px solid var(--mist);outline-offset:3px;transition:outline-color .2s}
+.cat:hover .ph{outline:2px solid var(--teal-700)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cat:hover img{transform:scale(1.06)}
+.cat span{font-size:14px;font-weight:500;line-height:1.35}
+
+/* ===== أقسام الأزياء: صورة رئيسية + أقسام فرعية ===== */
+.dept{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
+.dept.flip .feature{order:2}
+.feature{position:relative;border-radius:var(--r-tile);overflow:hidden;min-height:420px;display:flex;align-items:flex-end;color:#fff;background:var(--teal-900)}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.feature:hover img{transform:scale(1.03)}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,38,42,.88),rgba(12,38,42,0) 58%)}
+.feature .txt{position:relative;z-index:1;padding:28px}
+.feature h3{margin:0 0 6px;font-size:26px;line-height:1.3}
+.feature p{margin:0 0 16px;color:#e3efed;font-size:14px;max-width:34ch}
+.feature .btn{height:44px}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}
+.subs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.subs.two .ph{aspect-ratio:4/3}
+.sub{display:flex;flex-direction:column;gap:10px}
+.sub .ph{aspect-ratio:1;border-radius:var(--r-card);overflow:hidden;background:var(--bone)}
+.sub img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.sub:hover img{transform:scale(1.05)}
+.sub b{font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sub b svg.lucide{width:18px;height:18px;color:var(--teal-700);transition:transform .2s}
+.sub:hover b svg.lucide{transform:translateX(-3px)}
+
+/* ===== كن تاجرًا ===== */
+.seller{background:var(--mint-50);border-radius:var(--r-tile);padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}
+.seller h2{margin:0 0 10px;font-size:30px;line-height:1.3}
+.seller p{margin:0 0 22px;color:var(--graphite);max-width:42ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
+.steps li{background:var(--paper);border:1px solid #cfeee2;border-radius:var(--r-card);padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal-900);color:#fff;font-weight:700;margin-bottom:12px}
+.steps b{display:block;font-size:15px;margin-bottom:4px}
+.steps span{font-size:13px;color:var(--slate)}
+
+/* ===== الفوتر ===== */
+footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px;padding-block:48px 32px}
+.foot h3{margin:0 0 14px;color:#fff;font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot .about img{height:52px;width:auto;margin-bottom:14px}
+.foot .about p{margin:0;font-size:14px;max-width:34ch}
+.news{display:flex;height:46px;border-radius:var(--r-pill);background:#fff;overflow:hidden;margin-top:6px}
+.foot>*{min-width:0}
+.news input{flex:1;min-width:0;width:0;border:0;outline:0;font:inherit;padding-inline:16px;color:var(--ink)}
+.news button{border:0;background:var(--mint);color:#0b2e2a;font-weight:600;padding-inline:18px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-block:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ===== رسالة الإضافة ===== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:10px 18px;font-size:14px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg.lucide{color:var(--mint)}
+
+/* ===== متجاوب ===== */
+@media (max-width:1100px){
+  .hero-copy h1{font-size:min(28px,9.3cqi)}
+  .cats{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .feature{min-height:360px}
+}
+@media (max-width:900px){
+  :root{--gutter:16px}
+  .hero{grid-template-columns:1fr}
+  .hero-side{grid-template-rows:none;grid-template-columns:1fr 1fr}
+  .trust{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-inline-start:0}
+  .trust div:nth-child(n+3){border-top:1px solid var(--mist)}
+  .cats{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:88px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding:5px var(--gutter)}
+  .cats::-webkit-scrollbar{display:none}
+  .dept{grid-template-columns:1fr}
+  .dept.flip .feature{order:0}
+  .feature{min-height:320px}
+  .seller{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .act .lbl{display:none}
+}
+@media (max-width:640px){
+  .announce nav{display:none}
+  .announce .wrap{justify-content:center}
+  .head-row{flex-wrap:wrap;gap:8px 12px;padding-block:10px;min-height:0}
+  header.site{position:static}
+  .logo{order:1;width:44px;height:44px;border-radius:12px}
+  .logo img{width:32px}
+  .actions{order:2;margin-inline-start:auto}
+  .search{order:3;flex-basis:100%;height:44px}
+  .search button span{display:none}
+  .search button{padding-inline:16px}
+  .act{padding:8px}
+  .act.acc{display:none}
+  .hero-main{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:28px 22px;order:2}
+  .hero-copy h1{font-size:min(22px,9.3cqi)}
+  .hero-copy p{font-size:14px}
+  .hero-stage{min-height:260px;order:1}
+  .btn{height:44px;padding-inline:20px;font-size:14px}
+  .hero-side{grid-template-columns:1fr}
+  .promo{padding:18px;grid-template-columns:1fr 34%}
+  .promo h2{font-size:17px}
+  .trust div{padding:12px;gap:10px}
+  .trust .ic{width:36px;height:36px}
+  .trust b{font-size:13px}.trust span{font-size:12px}
+  section.block{margin-top:40px}
+  .sec-head h2{font-size:21px}
+  .sec-head p{display:none}
+  .cat span{font-size:13px}
+  .feature{min-height:280px}
+  .feature .txt{padding:20px}
+  .feature h3{font-size:22px}
+  .subs,.subs.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .sub b{font-size:14px}
+  .seller{padding:24px 18px;border-radius:var(--r-card)}
+  .seller h2{font-size:24px}
+  .steps{grid-template-columns:1fr}
+  .steps li{display:flex;gap:12px;align-items:flex-start;padding:14px}
+  .steps li::before{margin:0;flex:none}
+  .foot{grid-template-columns:1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- شريط الإعلان -->
+<div class="announce">
+  <div class="wrap">
+    <p><i data-lucide="truck"></i> توصيل لجميع مناطق المملكة · دفع آمن</p>
+    <nav aria-label="روابط سريعة">
+      <a href="#seller"><i data-lucide="store"></i> سجّل كتاجر</a>
+      <a href="#"><i data-lucide="headphones"></i> المساعدة</a>
+      <a href="#">SAR · العربية</a>
+    </nav>
+  </div>
+</div>
+
+<!-- الهيدر -->
+<header class="site">
+  <div class="wrap head-row">
+    <a class="logo" href="#"><img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة - الرئيسية" width="40" height="33"></a>
+    <form class="search" role="search" onsubmit="event.preventDefault()">
+      <label class="sr" for="q">ابحث في أزياء مجنة</label>
+      <input id="q" type="search" placeholder="ابحث عن فستان، حذاء، حقيبة، ساعة…">
+      <button type="submit"><i data-lucide="search"></i><span>بحث</span></button>
+    </form>
+    <div class="actions">
+      <a class="act acc" href="#"><i data-lucide="user"></i><span class="lbl">دخول / تسجيل</span></a>
+      <a class="act" href="#" aria-label="المفضلة"><i data-lucide="heart"></i><span class="count" id="wishCount" data-n="0">0</span></a>
+      <a class="act" href="#" aria-label="السلة"><i data-lucide="shopping-bag"></i><span class="lbl">السلة</span><span class="count" id="cartCount" data-n="0">0</span></a>
+    </div>
+  </div>
+  <nav class="cat-nav" aria-label="الأقسام">
+    <div class="wrap">
+      <a class="all" href="#cats"><i data-lucide="menu"></i> كل الأقسام</a>
+      <a href="#women">نسائي</a>
+      <a href="#men">رجالي</a>
+      <a href="#kids">أطفال</a>
+      <a href="#">ملابس</a>
+      <a href="#">أحذية</a>
+      <a href="#">حقائب</a>
+      <a href="#">ساعات</a>
+      <a href="#">مجوهرات</a>
+      <a href="#">نظارات</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- الهيرو -->
+  <section class="hero" aria-label="العروض الرئيسية">
+    <div class="hero-main">
+      <div class="hero-copy">
+        <span class="eyebrow">ركن الأزياء</span>
+        <h1><span>أزياء تناسب ذوقك</span> <span>للرجال والنساء والأطفال</span></h1>
+        <p>ملابس وأحذية وحقائب وساعات وإكسسوارات… كل إطلالتك في مكان واحد.</p>
+        <div class="btns">
+          <a class="btn btn-mint" href="#women">تسوّق النسائي</a>
+          <a class="btn btn-ghost" href="#men">تسوّق الرجالي</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="collage">
+          <a class="c1" href="#women"><img src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Wcolthing.jpg" alt="أزياء نسائية"><span>نسائي</span></a>
+          <a class="c2" href="#men"><img src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/Clothing/clothing.jpg" alt="أزياء رجالية"><span>رجالي</span></a>
+          <a class="c3" href="#kids"><img src="https://mjnna.com/store/image/catalog/Categories_IMG/Kids%20Fashion/Kids_kids%20fashion.jpg" alt="أزياء أطفال"><span>أطفال</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <a class="promo p-pink photo" href="#">
+        <div>
+          <h2>أحذية لكل خطوة</h2>
+          <p>كعب، رياضي، كاجوال وكلاسيك</p>
+          <span class="more">تسوّق الأحذية <i data-lucide="arrow-left"></i></span>
+        </div>
+        <img src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Wshoes.jpg" alt="أحذية نسائية">
+      </a>
+      <a class="promo p-sand photo" href="#">
+        <div>
+          <h2>ساعات وإكسسوارات</h2>
+          <p>ساعات، مجوهرات ونظارات تكمّل إطلالتك</p>
+          <span class="more">تسوّق الإكسسوارات <i data-lucide="arrow-left"></i></span>
+        </div>
+        <img src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/Watches/watche%20men.jpg" alt="ساعة رجالية">
+      </a>
+    </div>
+  </section>
+
+  <!-- شريط الثقة -->
+  <div class="trust" role="list">
+    <div role="listitem"><span class="ic"><i data-lucide="badge-check"></i></span><p style="margin:0"><b>بائعون موثّقون</b><span>متاجر سعودية مسجّلة</span></p></div>
+    <div role="listitem"><span class="ic"><i data-lucide="shield-check"></i></span><p style="margin:0"><b>دفع آمن</b><span>بياناتك محمية</span></p></div>
+    <div role="listitem"><span class="ic"><i data-lucide="truck"></i></span><p style="margin:0"><b>توصيل داخل المملكة</b><span>تتبّع طلبك من حسابك</span></p></div>
+    <div role="listitem"><span class="ic"><i data-lucide="rotate-ccw"></i></span><p style="margin:0"><b>استرجاع سهل</b><span>حسب سياسة الاسترجاع</span></p></div>
+  </div>
+
+  <!-- تسوّق حسب القسم -->
+  <section class="block" id="cats">
+    <div class="sec-head">
+      <div><h2>تسوّق حسب القسم</h2><p>ملابس وأحذية وإكسسوارات للعائلة كلها</p></div>
+    </div>
+    <div class="cats" id="catGrid"></div>
+  </section>
+
+  <!-- نسائي -->
+  <section class="block" id="women">
+    <div class="sec-head">
+      <div><h2>أزياء نسائية</h2><p>كل ما يكمّل إطلالتك من الرأس إلى القدم</p></div>
+      <a class="link-more" href="#">كل النسائي <i data-lucide="arrow-left"></i></a>
+    </div>
+    <div class="dept">
+      <a class="feature" href="#">
+        <img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Wfashoin.jpg" alt="تنسيقة نسائية: بلوزة وبنطلون وحذاء وحقيبة">
+        <div class="txt">
+          <h3>نسّقي إطلالتك</h3>
+          <p>قطع أساسية وإكسسوارات تتناسق مع بعض بسهولة.</p>
+          <span class="btn btn-mint">تسوّقي الآن</span>
+        </div>
+      </a>
+      <div class="subs">
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Wcolthing.jpg" alt="ملابس نسائية"></span><b>ملابس <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Wbags.jpg" alt="حقائب نسائية"></span><b>حقائب يد <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Wshoes.jpg" alt="أحذية نسائية"></span><b>أحذية <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Wwatches.jpg" alt="ساعات نسائية"></span><b>ساعات <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Wjewelry.jpg" alt="مجوهرات نسائية"></span><b>مجوهرات <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Women%20Fashion/Weyewear.jpg" alt="نظارات نسائية"></span><b>نظارات <i data-lucide="arrow-left"></i></b></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- رجالي -->
+  <section class="block" id="men">
+    <div class="sec-head">
+      <div><h2>أزياء رجالية</h2><p>من الإطلالة اليومية إلى المناسبات</p></div>
+      <a class="link-more" href="#">كل الرجالي <i data-lucide="arrow-left"></i></a>
+    </div>
+    <div class="dept flip">
+      <a class="feature" href="#">
+        <img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/men.jpg" alt="تنسيقة رجالية: جينز وحذاء جلد وحقيبة وساعة">
+        <div class="txt">
+          <h3>أساسيات خزانتك</h3>
+          <p>جينز، أحذية جلد، ساعات وحقائب بطابع كلاسيكي.</p>
+          <span class="btn btn-mint">تسوّق الآن</span>
+        </div>
+      </a>
+      <div class="subs">
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/Clothing/clothing.jpg" alt="ملابس رجالية"></span><b>ملابس <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/Shoes/Men%20Shoes.jpg" alt="أحذية رجالية"></span><b>أحذية <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/Bags/bag1.jpg" alt="حقائب رجالية"></span><b>حقائب <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/Watches/watche%20men.jpg" alt="ساعات رجالية"></span><b>ساعات <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/Jewelry/men%20jewelry.jpg" alt="إكسسوارات رجالية"></span><b>مجوهرات <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Fashion%20Men/Eyewear/eyewear%20men.jpg" alt="نظارات رجالية"></span><b>نظارات <i data-lucide="arrow-left"></i></b></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- أطفال -->
+  <section class="block" id="kids">
+    <div class="sec-head">
+      <div><h2>أزياء الأطفال</h2><p>ملابس وأحذية مريحة للأولاد والبنات</p></div>
+      <a class="link-more" href="#">كل الأطفال <i data-lucide="arrow-left"></i></a>
+    </div>
+    <div class="dept">
+      <a class="feature" href="#">
+        <img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Kids%20Fashion/Kids_kids%20fashion.jpg" alt="أطفال بملابس المناسبات">
+        <div class="txt">
+          <h3>فرحتهم بإطلالتهم</h3>
+          <p>من ملابس المدرسة إلى فساتين وبدلات المناسبات.</p>
+          <span class="btn btn-mint">تسوّق الآن</span>
+        </div>
+      </a>
+      <div class="subs two">
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Kids%20Fashion/Kids_girl%20clothing.jpg" alt="ملابس بنات"></span><b>ملابس البنات <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Kids%20Fashion/Kids_boys%20clothing.jpg" alt="ملابس أولاد"></span><b>ملابس الأولاد <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Kids%20Fashion/Kids_girl%20shoes.jpg" alt="أحذية بنات"></span><b>أحذية البنات <i data-lucide="arrow-left"></i></b></a>
+        <a class="sub" href="#"><span class="ph"><img loading="lazy" src="https://mjnna.com/store/image/catalog/Categories_IMG/Kids%20Fashion/Kids_boys%20shoes.jpg" alt="أحذية أولاد"></span><b>أحذية الأولاد <i data-lucide="arrow-left"></i></b></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- كن تاجرًا -->
+  <section class="block" id="seller">
+    <div class="seller">
+      <div>
+        <span class="eyebrow" style="color:var(--teal-700)">لبائعي الأزياء</span>
+        <h2>عندك متجر أزياء؟ اعرضه على مجنة</h2>
+        <p>افتح متجرك داخل مجنة واعرض ملابسك وأحذيتك وإكسسواراتك لعملاء في كل المملكة، بدون ما تبني موقعًا من الصفر.</p>
+        <a class="btn btn-dark" href="#">سجّل كتاجر</a>
+      </div>
+      <ol class="steps">
+        <li><div><b>سجّل حسابك</b><span>بيانات متجرك وسجلك التجاري</span></div></li>
+        <li><div><b>أضف تشكيلتك</b><span>صور، مقاسات، ألوان وأسعار</span></div></li>
+        <li><div><b>استقبل الطلبات</b><span>تابع الطلبات والمبيعات من لوحتك</span></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="about">
+      <img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة">
+      <p>وجهتك للأزياء والإكسسوارات للرجال والنساء والأطفال، من بائعين مختلفين في مكان واحد.</p>
+    </div>
+    <div>
+      <h3>معلومات</h3>
+      <ul><li><a href="#">من نحن</a></li><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">سياسة الاسترجاع</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">أسئلة عامة</a></li></ul>
+    </div>
+    <div>
+      <h3>حسابي</h3>
+      <ul><li><a href="#">حسابي</a></li><li><a href="#">الطلبات</a></li><li><a href="#">التحميلات</a></li><li><a href="#">المسترجعات</a></li><li><a href="#seller">سجّل كتاجر</a></li></ul>
+    </div>
+    <div>
+      <h3>وصلتك الإطلالات الجديدة أولًا</h3>
+      <p style="margin:0;font-size:14px">اشترك في نشرتنا البريدية لتصلك أحدث الأزياء والعروض.</p>
+      <form class="news" onsubmit="event.preventDefault();toast('تم الاشتراك، شكرًا لك')">
+        <label class="sr" for="em">البريد الإلكتروني</label>
+        <input id="em" type="email" placeholder="بريدك الإلكتروني" required>
+        <button type="submit">اشترك</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 مجنة. جميع الحقوق محفوظة.</span>
+    <span>الأسعار شاملة ضريبة القيمة المضافة</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="check-circle-2"></i><span></span></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+const IMG = 'https://mjnna.com/store/image/catalog/Categories_IMG/';
+
+// صور الأقسام موجودة في متجر مجنة نفسه
+const CATS = [
+  ['ملابس نسائية','Women%20Fashion/Wcolthing.jpg','#women'],
+  ['ملابس رجالية','Fashion%20Men/Clothing/clothing.jpg','#men'],
+  ['ملابس الأطفال','Kids%20Fashion/Kids_kids%20fashion.jpg','#kids'],
+  ['أحذية','Women%20Fashion/Wshoes.jpg','#'],
+  ['حقائب','Women%20Fashion/Wbags.jpg','#'],
+  ['ساعات','Fashion%20Men/Watches/watche%20men.jpg','#'],
+  ['مجوهرات','Women%20Fashion/Wjewelry.jpg','#'],
+  ['نظارات','Women%20Fashion/Weyewear.jpg','#'],
+  ['ملابس البنات','Kids%20Fashion/Kids_girl%20clothing.jpg','#kids'],
+  ['ملابس الأولاد','Kids%20Fashion/Kids_boys%20clothing.jpg','#kids']
+];
+
+document.getElementById('catGrid').innerHTML = CATS.map(([n,img,href]) =>
+  `<a class="cat" href="${href}"><span class="ph"><img loading="lazy" src="${IMG + img}" alt=""></span><span>${n}</span></a>`).join('');
+lucide.createIcons();
+
+const toastEl = document.getElementById('toast');
+let tt;
+function toast(msg){
+  toastEl.querySelector('span').textContent = msg;
+  toastEl.classList.add('show'); clearTimeout(tt);
+  tt = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
