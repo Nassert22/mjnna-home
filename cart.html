@@ -99,14 +99,9 @@ header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bott
 .track{height:8px;border-radius:4px;background:var(--bone);overflow:hidden}
 .track i{display:block;height:100%;border-radius:4px;background:var(--mint);transition:width .35s}
 
-/* مجموعات البائعين */
+/* قائمة المنتجات */
 .groups{display:grid;gap:16px;margin-top:16px}
 .group{border:1px solid var(--mist);border-radius:var(--r-card);overflow:hidden}
-.group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--bone);font-size:13.5px}
-.group-head span{display:flex;align-items:center;gap:8px;color:var(--graphite)}
-.group-head b{color:var(--ink);font-weight:600}
-.group-head svg.lucide{width:18px;height:18px;color:var(--teal-700)}
-.group-head small{color:var(--slate)}
 
 .line{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;padding:18px;align-items:start}
 .line+.line{border-top:1px solid var(--mist)}
@@ -179,7 +174,6 @@ section.block{margin-top:64px}
 .card .ph{aspect-ratio:1;border-radius:var(--r-card);overflow:hidden;background:var(--bone)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .card:hover img{transform:scale(1.05)}
-.card .seller{font-size:12px;color:var(--slate)}
 .card h3{margin:0;font-size:14.5px;font-weight:500;line-height:1.45}
 .card .pr{font-weight:700;font-size:16px}
 .card .pr small{font-size:12px;font-weight:600}
@@ -250,8 +244,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   .line .tools{grid-column:1/-1;margin-top:0}
   .line .tools .qty{margin-inline-end:auto}
   .line .mob-total{display:block}
-  .group-head{padding:10px 14px}
-  .summary{padding:18px}
+    .summary{padding:18px}
   section.block{margin-top:44px}
   .sec-head h2{font-size:20px}
   .sec-head p{display:none}
@@ -421,13 +414,10 @@ function render(){
   document.body.classList.toggle('is-empty', cart.length === 0);
   $('headCount').textContent = count ? '(' + count + ')' : '';
 
-  // تجميع حسب البائع
-  const groups = {};
-  cart.forEach((l, i) => { const s = CATALOG[l.id].seller; (groups[s] = groups[s] || []).push([l, i]); });
-  $('groups').innerHTML = Object.entries(groups).map(([seller, lines]) => `
-    <section class="group" aria-label="منتجات ${esc(seller)}">
-      <div class="group-head"><span><i data-lucide="store"></i> يُباع من <b>${esc(seller)}</b></span><small>يُشحن خلال يوم عمل</small></div>
-      ${lines.map(([l, i]) => {
+  // قائمة المنتجات
+  $('groups').innerHTML = !cart.length ? '' : `
+    <section class="group" aria-label="منتجات السلة">
+      ${cart.map((l, i) => {
         const p = CATALOG[l.id];
         const opts = [l.color && 'اللون: ' + l.color, l.size && 'الحجم: ' + l.size].filter(Boolean).join(' · ');
         return `<article class="line">
@@ -450,7 +440,7 @@ function render(){
           </div>
         </article>`;
       }).join('')}
-    </section>`).join('');
+    </section>`;
 
   // الحساب
   const sub = cart.reduce((s, l) => s + CATALOG[l.id].price * l.qty, 0);
@@ -482,7 +472,6 @@ function render(){
       ${inCart.has(id)
         ? `<span class="in"><i data-lucide="check"></i> في السلة</span>`
         : `<button class="add" type="button" data-add="${id}" aria-label="أضيفي ${esc(p.name)} إلى السلة"><i data-lucide="plus"></i></button>`}
-      <span class="seller">${esc(p.seller)}</span>
       <h3><a href="${p.href}">${esc(p.name)}</a></h3>
       <span class="pr">${sar(p.price)} <small>ر.س</small></span>
     </article>`).join('');
