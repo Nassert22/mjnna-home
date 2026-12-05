@@ -149,7 +149,6 @@ header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bott
 .vat{margin:-10px 0 0;font-size:12.5px;color:var(--slate)}
 .summary .btn{width:100%}
 .pay{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.pay span{font-size:11.5px;font-weight:600;color:var(--graphite);border:1px solid var(--mist);border-radius:6px;padding:3px 8px}
 .secure{margin:0;font-size:12.5px;color:var(--slate);display:flex;align-items:center;justify-content:center;gap:6px}
 .secure svg.lucide{width:16px;height:16px;color:var(--teal-700)}
 .back{justify-self:center;font-size:14px;font-weight:600;color:var(--teal-700);display:inline-flex;align-items:center;gap:4px}
@@ -339,7 +338,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
       <div class="grand"><span>الإجمالي</span><b id="sumTotal">0 <small>ر.س</small></b></div>
       <p class="vat" id="sumVat"></p>
       <a class="btn btn-mint" href="checkout.html" id="checkout"><i data-lucide="lock"></i> إتمام الطلب</a>
-      <div class="pay" aria-label="طرق الدفع"><span>مدى</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span></div>
+      <div class="pay" aria-label="طرق الدفع"><span data-pay="mada visa mc apple"></span></div>
       <p class="secure"><i data-lucide="shield-check"></i> بياناتك محمية وعملية الدفع مشفّرة</p>
       <a class="back" href="category.html"><i data-lucide="arrow-right"></i> كمّلي التسوق</a>
     </aside>
@@ -392,6 +391,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 مجنة. جميع الحقوق محفوظة.</span>
+    <span data-pay="mada visa mc apple" data-pay-sm aria-label="طرق الدفع"></span>
     <span>الأسعار شاملة ضريبة القيمة المضافة</span>
   </div>
 </footer>

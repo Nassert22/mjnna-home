@@ -316,8 +316,8 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
       <fieldset class="panel" id="secPay">
         <legend><span class="n">4</span> طريقة الدفع</legend>
         <div class="choices">
-          <label class="choice"><input type="radio" name="pay" value="card" checked><div><b>مدى / بطاقة ائتمانية</b><span>فيزا، ماستركارد، مدى</span></div><span class="logos"><i>مدى</i><i>VISA</i><i>MC</i></span></label>
-          <label class="choice"><input type="radio" name="pay" value="apple"><div><b>Apple Pay</b><span>ادفع بضغطة من جهازك</span></div><span class="logos"><i>Pay</i></span></label>
+          <label class="choice"><input type="radio" name="pay" value="card" checked><div><b>مدى / بطاقة ائتمانية</b><span>فيزا، ماستركارد، مدى</span></div><span class="logos" data-pay="mada visa mc" data-pay-sm></span></label>
+          <label class="choice"><input type="radio" name="pay" value="apple"><div><b>Apple Pay</b><span>ادفع بضغطة من جهازك</span></div><span class="logos" data-pay="apple" data-pay-sm></span></label>
           <label class="choice"><input type="radio" name="pay" value="cod"><div><b>الدفع عند الاستلام</b><span>نقدًا أو بالشبكة عند وصول الطلب</span></div><span class="price">+10 ر.س</span></label>
         </div>
         <p class="pay-note" id="payNote"><i data-lucide="lock"></i> <span></span></p>
@@ -373,6 +373,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 مجنة. جميع الحقوق محفوظة.</span>
+    <span data-pay="mada visa mc apple" data-pay-sm aria-label="طرق الدفع"></span>
     <span>الأسعار شاملة ضريبة القيمة المضافة</span>
   </div>
 </footer>
