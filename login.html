@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول | مجنة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-900:#17474f;
+  --teal-700:#1f6b73;
+  --mint:#2ecea0;
+  --mint-soft:#6dddbd;
+  --mint-50:#e8f8f2;
+  --ink:#151515;
+  --graphite:#4d4d4d;
+  --slate:#6b6b6b;
+  --mist:#e5e7eb;
+  --bone:#f3f4f5;
+  --paper:#ffffff;
+  --sale:#c8372d;
+  --r-card:16px; --r-tile:20px; --r-pill:999px;
+  --max:1280px; --gutter:24px;
+  --font:'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--teal-700);outline-offset:2px;border-radius:6px}
+svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
+
+/* ===== شريط الإعلان ===== */
+.announce{background:var(--mint);color:#0b2e2a;font-size:13px;font-weight:500}
+.announce .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.announce p{margin:0;display:flex;align-items:center;gap:8px}
+.announce nav{display:flex;gap:20px}
+.announce nav a{display:flex;align-items:center;gap:6px}
+.announce svg.lucide{width:16px;height:16px}
+
+/* ===== الهيدر ===== */
+header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--mist)}
+.head-row{display:flex;align-items:center;gap:24px;min-height:76px}
+.logo{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:14px;background:var(--teal-900)}
+.logo img{width:40px;height:auto}
+.search{flex:1;display:flex;align-items:center;height:48px;border:1.5px solid var(--teal-900);border-radius:var(--r-pill);overflow:hidden;background:var(--paper)}
+.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;padding-inline:20px;height:100%;background:transparent}
+.search input::placeholder{color:var(--slate)}
+.search button{height:100%;border:0;background:var(--teal-900);color:#fff;padding-inline:22px;display:flex;align-items:center;gap:8px;font-weight:500}
+.actions{display:flex;align-items:center;gap:6px}
+.act{display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:500;position:relative}
+.act:hover{background:var(--bone)}
+.act svg.lucide{width:22px;height:22px}
+.count{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--mint);color:#0b2e2a;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.count[data-n="0"]{display:none}
+.cat-nav{border-top:1px solid var(--mist)}
+.cat-nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-height:48px}
+.cat-nav .wrap::-webkit-scrollbar{display:none}
+.cat-nav a{white-space:nowrap;padding:6px 12px;border-radius:var(--r-pill);font-size:14px;font-weight:500;color:var(--graphite)}
+.cat-nav a:hover{background:var(--bone);color:var(--ink)}
+.cat-nav a.all{background:var(--teal-900);color:#fff;display:flex;align-items:center;gap:6px}
+.cat-nav a.on{background:var(--mint-50);color:var(--teal-900)}
+
+/* ===== أزرار ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding-inline:26px;border-radius:var(--r-pill);font-weight:600;font-size:15px;border:1.5px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn-mint{background:var(--mint);color:#0b2e2a}
+.btn-mint:hover{background:var(--mint-soft)}
+.btn-dark{background:var(--teal-900);color:#fff}
+.btn-dark:hover{background:var(--teal-700)}
+.btn-line{border-color:var(--mist);background:var(--paper)}
+.btn-line:hover{border-color:var(--ink)}
+
+
+/* ===== تسجيل الدخول ===== */
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1040px;margin:40px auto 0;border:1px solid var(--mist);border-radius:24px;overflow:hidden;background:var(--paper)}
+.auth-art{position:relative;min-height:560px;background:var(--teal-900) url(img/bag-model.jpg) center/cover;color:#fff;display:flex;align-items:flex-end}
+.auth-art::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,38,42,.92) 0%,rgba(12,38,42,.55) 45%,rgba(12,38,42,.05) 100%)}
+.auth-art .in{position:relative;padding:32px}
+.auth-art h2{margin:0 0 14px;font-size:26px;line-height:1.35}
+.auth-art ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:#e1efec}
+.auth-art li{display:flex;align-items:center;gap:10px}
+.auth-art li svg.lucide{width:20px;height:20px;color:var(--mint);flex:none}
+
+.auth-form{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.step[hidden]{display:none}
+.step h1{margin:0 0 6px;font-size:26px;line-height:1.35}
+.step .sub{margin:0 0 26px;color:var(--graphite)}
+.step .sub b{direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;margin:0 0 18px;font:inherit;font-size:14px;font-weight:600;color:var(--teal-700);cursor:pointer}
+.back svg.lucide{width:16px;height:16px}
+.field{display:grid;gap:6px;margin-bottom:18px;min-width:0}
+.field label{font-size:14px;font-weight:600}
+.field label small{font-weight:400;color:var(--slate)}
+.field input{width:100%;min-width:0;height:52px;border:1.5px solid var(--mist);border-radius:14px;padding-inline:14px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);outline:0;transition:border-color .15s}
+.field input:focus{border-color:var(--teal-700)}
+.phone{display:flex;direction:ltr;height:52px;border:1.5px solid var(--mist);border-radius:14px;overflow:hidden;transition:border-color .15s}
+.phone:focus-within{border-color:var(--teal-700)}
+.phone span{display:flex;align-items:center;gap:6px;padding-inline:14px;background:var(--bone);font-weight:600;font-size:15px;color:var(--graphite);border-inline-end:1.5px solid var(--mist)}
+.phone input{border:0;border-radius:0;height:100%;letter-spacing:.04em}
+.field .err{display:none;font-size:13px;color:var(--sale);align-items:center;gap:4px}
+.field .err svg.lucide{width:14px;height:14px}
+.field.bad input,.field.bad .phone{border-color:var(--sale)}
+.field.bad .err{display:flex}
+.auth-form .btn{width:100%}
+.auth-form .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+.otp{display:flex;direction:ltr;gap:12px;justify-content:center;margin-bottom:10px}
+.otp input{width:64px;height:64px;padding:0;text-align:center;font-size:26px;font-weight:700;border:1.5px solid var(--mist);border-radius:14px;font-family:inherit;color:var(--ink);outline:0;transition:border-color .15s,background .15s}
+.otp input:focus{border-color:var(--teal-700)}
+.otp input.filled{border-color:var(--teal-900);background:var(--mint-50)}
+.resend{margin:6px 0 22px;text-align:center;font-size:14px;color:var(--slate)}
+.resend button{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--teal-700);cursor:pointer}
+.resend button:hover{text-decoration:underline;text-underline-offset:3px}
+
+.terms{margin:16px 0 0;font-size:12.5px;color:var(--slate);text-align:center}
+.terms a{color:var(--teal-700);text-decoration:underline;text-underline-offset:2px}
+.perks{list-style:none;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--mist);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;font-size:12.5px;color:var(--graphite)}
+.perks li{display:grid;justify-items:center;gap:6px}
+.perks svg.lucide{width:20px;height:20px;color:var(--teal-700)}
+.seller-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:16px auto 0;padding:16px 22px;border-radius:var(--r-card);background:var(--bone);font-size:14px}
+.seller-cta b{display:block;font-size:15px}
+.seller-cta span{color:var(--graphite)}
+.seller-cta a{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--teal-900);border:1.5px solid var(--teal-900);border-radius:var(--r-pill);padding:8px 16px}
+.seller-cta a:hover{background:var(--teal-900);color:#fff}
+.seller-cta svg.lucide{width:16px;height:16px}
+
+/* ===== الفوتر ===== */
+footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px;padding-block:48px 32px}
+.foot>*{min-width:0}
+.foot h3{margin:0 0 14px;color:#fff;font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot .about img{height:52px;width:auto;margin-bottom:14px}
+.foot .about p{margin:0;font-size:14px;max-width:34ch}
+.news{display:flex;height:46px;border-radius:var(--r-pill);background:#fff;overflow:hidden;margin-top:6px}
+.news input{flex:1;min-width:0;width:0;border:0;outline:0;font:inherit;padding-inline:16px;color:var(--ink)}
+.news button{border:0;background:var(--mint);color:#0b2e2a;font-weight:600;padding-inline:18px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-block:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:10px 18px;font-size:14px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg.lucide{color:var(--mint)}
+
+
+/* ===== متجاوب ===== */
+@media (max-width:900px){
+  :root{--gutter:16px}
+  .auth{grid-template-columns:1fr}
+  .auth-art{min-height:0;height:180px}
+  .auth-art ul{display:none}
+  .auth-art .in{padding:20px 22px}
+  .auth-art h2{margin:0;font-size:21px}
+  .foot{grid-template-columns:1fr 1fr}
+  .act .lbl{display:none}
+}
+@media (max-width:640px){
+  .announce nav{display:none}
+  .announce .wrap{justify-content:center}
+  .head-row{flex-wrap:wrap;gap:8px 12px;padding-block:10px;min-height:0}
+  header.site{position:static}
+  .logo{order:1;width:44px;height:44px;border-radius:12px}
+  .logo img{width:32px}
+  .actions{order:2;margin-inline-start:auto}
+  .search{order:3;flex-basis:100%;height:44px}
+  .search button span{display:none}
+  .search button{padding-inline:16px}
+  .act{padding:8px}
+  .auth{margin-top:16px;border-radius:var(--r-tile)}
+  .auth-art{height:140px}
+  .auth-form{padding:26px 20px 28px}
+  .step h1{font-size:22px}
+  .step .sub{margin-bottom:20px}
+  .otp{gap:10px}
+  .otp input{width:56px;height:58px;font-size:24px}
+  .perks{font-size:11.5px}
+  .seller-cta{flex-direction:column;align-items:stretch;text-align:center;padding:16px}
+  .seller-cta a{justify-content:center}
+  .foot{grid-template-columns:1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <p><i data-lucide="truck"></i> توصيل لجميع مناطق المملكة · دفع آمن</p>
+    <nav aria-label="روابط سريعة">
+      <a href="index.html#seller"><i data-lucide="store"></i> سجّل كتاجر</a>
+      <a href="#"><i data-lucide="headphones"></i> المساعدة</a>
+      <a href="#">SAR · العربية</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap head-row">
+    <a class="logo" href="index.html"><img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة - الرئيسية" width="40" height="33"></a>
+    <form class="search" role="search" action="category.html">
+      <label class="sr" for="q">ابحث في أزياء مجنة</label>
+      <input id="q" name="q" type="search" placeholder="ابحث عن فستان، حذاء، حقيبة، ساعة…">
+      <button type="submit"><i data-lucide="search"></i><span>بحث</span></button>
+    </form>
+    <div class="actions">
+      <a class="act acc-link" href="#"><i data-lucide="user"></i><span class="lbl">دخول / تسجيل</span></a>
+      <a class="act" href="#" aria-label="المفضلة"><i data-lucide="heart"></i><span class="count" id="wishCount" data-n="0">0</span></a>
+      <a class="act" href="cart.html" aria-label="السلة"><i data-lucide="shopping-bag"></i><span class="lbl">السلة</span><span class="count" id="cartCount" data-n="0">0</span></a>
+    </div>
+  </div>
+  <nav class="cat-nav" aria-label="الأقسام">
+    <div class="wrap">
+      <a class="all" href="index.html#cats"><i data-lucide="menu"></i> كل الأقسام</a>
+      <a href="category.html?d=women">نسائي</a>
+      <a href="category.html?d=men">رجالي</a>
+      <a href="category.html?d=kids">أطفال</a>
+      <a href="category.html?c=clothing">ملابس</a>
+      <a href="category.html?c=shoes">أحذية</a>
+      <a href="category.html?c=bags">حقائب</a>
+      <a href="category.html?c=watches">ساعات</a>
+      <a href="category.html?c=jewelry">مجوهرات</a>
+      <a href="category.html?c=eyewear">نظارات</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="auth">
+    <div class="auth-art" aria-hidden="true">
+      <div class="in">
+        <h2>أهلًا فيك في مجنة</h2>
+        <ul>
+          <li><i data-lucide="package-check"></i> تابع طلباتك من مكان واحد</li>
+          <li><i data-lucide="heart"></i> احفظ القطع اللي تعجبك في المفضلة</li>
+          <li><i data-lucide="map-pin"></i> دفع أسرع بعناوينك المحفوظة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="auth-form">
+      <!-- ١. رقم الجوال -->
+      <form class="step" id="stepPhone" novalidate>
+        <h1>تسجيل الدخول أو إنشاء حساب</h1>
+        <p class="sub">اكتب رقم جوالك ونرسل لك رمز تحقق.</p>
+        <div class="field" id="phoneField">
+          <label for="phone">رقم الجوال</label>
+          <div class="phone"><span>🇸🇦 +966</span><input id="phone" type="tel" inputmode="numeric" placeholder="5XXXXXXXX" autocomplete="tel-national" maxlength="10" aria-describedby="phoneErr"></div>
+          <span class="err" id="phoneErr"><i data-lucide="alert-circle"></i> اكتب رقم جوال سعودي صحيح يبدأ بـ5</span>
+        </div>
+        <button class="btn btn-dark" type="submit">إرسال رمز التحقق</button>
+        <p class="terms">بالمتابعة أنت توافق على <a href="#">الشروط والأحكام</a> و<a href="#">سياسة الخصوصية</a>.</p>
+        <ul class="perks">
+          <li><i data-lucide="shield-check"></i> بدون كلمة مرور</li>
+          <li><i data-lucide="zap"></i> دخول خلال ثوانٍ</li>
+          <li><i data-lucide="lock"></i> بياناتك محمية</li>
+        </ul>
+      </form>
+
+      <!-- ٢. رمز التحقق -->
+      <form class="step" id="stepOtp" novalidate hidden>
+        <button class="back" type="button" id="editPhone"><i data-lucide="arrow-right"></i> تعديل الرقم</button>
+        <h1>أدخل رمز التحقق</h1>
+        <p class="sub">أرسلنا رمز من 4 أرقام إلى <b id="phoneShow"></b></p>
+        <div class="field" id="otpField">
+          <div class="otp" role="group" aria-label="رمز التحقق">
+            <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="الرقم 1">
+            <input inputmode="numeric" maxlength="1" aria-label="الرقم 2">
+            <input inputmode="numeric" maxlength="1" aria-label="الرقم 3">
+            <input inputmode="numeric" maxlength="1" aria-label="الرقم 4">
+          </div>
+          <span class="err" style="justify-content:center"><i data-lucide="alert-circle"></i> اكتب الرمز كامل (4 أرقام)</span>
+        </div>
+        <p class="resend" id="resend"></p>
+        <button class="btn btn-dark" type="submit">تحقق</button>
+      </form>
+
+      <!-- ٣. حساب جديد -->
+      <form class="step" id="stepName" novalidate hidden>
+        <h1>أهلًا فيك! كمّل بياناتك</h1>
+        <p class="sub">خطوة أخيرة ويصير عندك حساب في مجنة.</p>
+        <div class="field" id="nameField">
+          <label for="name">الاسم الكامل</label>
+          <input id="name" autocomplete="name" aria-describedby="nameErr">
+          <span class="err" id="nameErr"><i data-lucide="alert-circle"></i> اكتب اسمك الكامل</span>
+        </div>
+        <div class="field" id="emailField">
+          <label for="email">البريد الإلكتروني <small>(اختياري، للفواتير والعروض)</small></label>
+          <input id="email" type="email" dir="ltr" autocomplete="email" style="text-align:right" aria-describedby="emailErr">
+          <span class="err" id="emailErr"><i data-lucide="alert-circle"></i> البريد الإلكتروني غير صحيح</span>
+        </div>
+        <button class="btn btn-mint" type="submit">إنشاء الحساب</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="seller-cta">
+    <div><b>صاحب متجر أزياء؟</b><span>اعرض منتجاتك على مجنة ووصّلها للعملاء في جميع أنحاء المملكة.</span></div>
+    <a href="index.html#seller"><i data-lucide="store"></i> سجّل كتاجر</a>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="about">
+      <img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة">
+      <p>وجهتك للأزياء والإكسسوارات للرجال والنساء والأطفال.</p>
+    </div>
+    <div>
+      <h3>معلومات</h3>
+      <ul><li><a href="#">من نحن</a></li><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">سياسة الاسترجاع</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">أسئلة عامة</a></li></ul>
+    </div>
+    <div>
+      <h3>حسابي</h3>
+      <ul><li><a href="#">حسابي</a></li><li><a href="#">الطلبات</a></li><li><a href="#">التحميلات</a></li><li><a href="#">المسترجعات</a></li><li><a href="index.html#seller">سجّل كتاجر</a></li></ul>
+    </div>
+    <div>
+      <h3>وصلتك الإطلالات الجديدة أولًا</h3>
+      <p style="margin:0;font-size:14px">اشترك في نشرتنا البريدية لتصلك أحدث الأزياء والعروض.</p>
+      <form class="news" onsubmit="event.preventDefault();toast('تم الاشتراك، شكرًا لك')">
+        <label class="sr" for="em">البريد الإلكتروني</label>
+        <input id="em" type="email" placeholder="بريدك الإلكتروني" required>
+        <button type="submit">اشترك</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 مجنة. جميع الحقوق محفوظة.</span>
+    <span>الأسعار شاملة ضريبة القيمة المضافة</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="check-circle-2"></i><span></span></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="store.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+if (window.lucide) lucide.createIcons();
+
+// الرجوع للصفحة المطلوبة بعد الدخول (صفحات المتجر فقط)
+const nextRaw = new URLSearchParams(location.search).get('next') || '';
+const next = /^[a-z]+\.html(#[a-z]+)?$/.test(nextRaw) ? nextRaw : 'account.html';
+if (getUser()) location.replace(next);
+
+const toDigits = v => v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+let phone = '';
+function show(id){
+  ['stepPhone', 'stepOtp', 'stepName'].forEach(s => $(s).hidden = s !== id);
+  const first = $(id).querySelector('input'); if (first) first.focus();
+}
+
+// ١. رقم الجوال
+const phoneIn = $('phone');
+phoneIn.addEventListener('input', () => {
+  phoneIn.value = toDigits(phoneIn.value);
+  if ($('phoneField').classList.contains('bad')) validPhone();
+});
+function validPhone(){
+  let v = toDigits(phoneIn.value);
+  if (v.startsWith('966')) v = v.slice(3);
+  if (v.startsWith('0')) v = v.slice(1);
+  const ok = /^5\d{8}$/.test(v);
+  $('phoneField').classList.toggle('bad', !ok);
+  phoneIn.setAttribute('aria-invalid', !ok);
+  return ok ? '0' + v : '';
+}
+$('stepPhone').addEventListener('submit', e => {
+  e.preventDefault();
+  phone = validPhone();
+  if (!phone) { phoneIn.focus(); return; }
+  $('phoneShow').textContent = phone;
+  otp.forEach(i => { i.value = ''; i.classList.remove('filled'); });
+  $('otpField').classList.remove('bad');
+  show('stepOtp');
+  startTimer();
+  toast('أرسلنا رمز التحقق لجوالك');
+});
+$('editPhone').onclick = () => { stopTimer(); show('stepPhone'); };
+
+// ٢. رمز التحقق
+const otp = [...document.querySelectorAll('.otp input')];
+otp.forEach((inp, i) => {
+  inp.addEventListener('input', () => {
+    const d = toDigits(inp.value);
+    if (d.length > 1) { fill(d, i); return; }
+    inp.value = d; inp.classList.toggle('filled', !!d);
+    if (d && i < 3) otp[i + 1].focus();
+    if (code().length === 4) $('stepOtp').requestSubmit();
+  });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Backspace' && !inp.value && i > 0) { otp[i - 1].value = ''; otp[i - 1].classList.remove('filled'); otp[i - 1].focus(); e.preventDefault(); }
+    if (e.key === 'ArrowRight' && i > 0) otp[i - 1].focus();
+    if (e.key === 'ArrowLeft' && i < 3) otp[i + 1].focus();
+  });
+  inp.addEventListener('paste', e => { e.preventDefault(); fill(toDigits(e.clipboardData.getData('text')), 0); });
+});
+function fill(d, from){
+  d.slice(0, 4 - from).split('').forEach((c, k) => { otp[from + k].value = c; otp[from + k].classList.add('filled'); });
+  otp[Math.min(3, from + d.length)].focus();
+  if (code().length === 4) $('stepOtp').requestSubmit();
+}
+const code = () => otp.map(i => i.value).join('');
+
+let timer, left;
+function startTimer(){
+  left = 30; tick(); clearInterval(timer);
+  timer = setInterval(() => { left--; tick(); if (left <= 0) clearInterval(timer); }, 1000);
+}
+function stopTimer(){ clearInterval(timer); }
+function tick(){
+  $('resend').innerHTML = left > 0
+    ? `تقدر تعيد إرسال الرمز بعد <b>0:${String(left).padStart(2, '0')}</b>`
+    : `ما وصلك الرمز؟ <button type="button" id="again">إعادة الإرسال</button>`;
+  const again = $('again');
+  if (again) again.onclick = () => { startTimer(); toast('أعدنا إرسال الرمز'); };
+}
+
+$('stepOtp').addEventListener('submit', e => {
+  e.preventDefault();
+  if (code().length < 4) { $('otpField').classList.add('bad'); otp.find(i => !i.value).focus(); return; }
+  stopTimer();
+  const p = getProfile();
+  if (p && p.phone === phone && p.name) {
+    p.loggedIn = true; saveUser(p);
+    toast('أهلًا ' + p.name.split(/\s+/)[0]);
+    setTimeout(() => location.href = next, 700);
+  } else {
+    show('stepName');
+  }
+});
+
+// ٣. حساب جديد
+$('stepName').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('name').value.trim(), email = $('email').value.trim();
+  const nameOk = name.length >= 2, emailOk = !email || $('email').checkValidity();
+  $('nameField').classList.toggle('bad', !nameOk);
+  $('emailField').classList.toggle('bad', !emailOk);
+  if (!nameOk) { $('name').focus(); return; }
+  if (!emailOk) { $('email').focus(); return; }
+  saveUser({name, phone, email, addresses: [], loggedIn: true, since: Date.now()});
+  toast('تم إنشاء حسابك');
+  setTimeout(() => location.href = next, 700);
+});
+
+const toastEl = $('toast');
+let tt;
+function toast(msg){
+  toastEl.querySelector('span').textContent = msg;
+  toastEl.classList.add('show'); clearTimeout(tt);
+  tt = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>

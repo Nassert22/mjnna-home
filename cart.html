@@ -232,7 +232,6 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   .search button span{display:none}
   .search button{padding-inline:16px}
   .act{padding:8px}
-  .act.acc-link{display:none}
   .page-head{margin-top:20px}
   .page-head h1{font-size:22px}
   .steps{font-size:12.5px;gap:6px}
@@ -489,6 +488,7 @@ document.addEventListener('click', e => {
     render();
   } else if (b.dataset.rm !== undefined || b.dataset.later !== undefined){
     const i = +(b.dataset.rm ?? b.dataset.later);
+    if (b.dataset.later !== undefined) toggleWish(cart[i].id, true);
     lastRemoved = {line: cart[i], at: i};
     cart.splice(i, 1);
     render();

@@ -111,6 +111,8 @@ header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bott
 .field.bad input,.field.bad select{border-color:var(--sale)}
 .field.bad .err{display:flex}
 .hint{font-size:12.5px;color:var(--slate)}
+.have-acc{margin:-4px 0 18px;font-size:14px;color:var(--graphite)}
+.have-acc a{color:var(--teal-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* بطاقات الاختيار */
 .choices{display:grid;gap:10px}
@@ -201,7 +203,6 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   .search button span{display:none}
   .search button{padding-inline:16px}
   .act{padding:8px}
-  .act.acc-link{display:none}
   .page-head{margin-top:20px}
   .page-head h1{font-size:22px}
   .steps{font-size:12.5px;gap:6px}
@@ -282,6 +283,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
     <div>
       <fieldset class="panel" id="secContact">
         <legend><span class="n">1</span> معلومات التواصل</legend>
+        <p class="have-acc" id="haveAcc">عندك حساب؟ <a href="login.html?next=checkout.html">سجّل دخولك</a> ونعبّي بياناتك تلقائيًا.</p>
         <div class="fields">
           <div class="field"><label for="fName">الاسم الكامل</label><input id="fName" name="name" autocomplete="name" required><span class="err"><i data-lucide="alert-circle"></i> اكتب اسمك الكامل</span></div>
           <div class="field"><label for="fPhone">رقم الجوال</label><input id="fPhone" name="phone" type="tel" inputmode="numeric" dir="ltr" placeholder="05XXXXXXXX" autocomplete="tel" required pattern="05[0-9]{8}"><span class="err"><i data-lucide="alert-circle"></i> رقم الجوال لازم يبدأ بـ05 ويكون 10 أرقام</span></div>
@@ -402,6 +404,15 @@ $('items').innerHTML = cart.map(l => {
 $('stdPrice').textContent = sub >= FREE_SHIP ? 'مجاني' : SHIP_FEE + ' ر.س';
 $('stdPrice').classList.toggle('free', sub >= FREE_SHIP);
 
+// تعبئة بيانات الحساب
+const me = getUser();
+$('haveAcc').hidden = !!me;
+if (me) {
+  $('fName').value = me.name || ''; $('fPhone').value = me.phone || ''; $('fEmail').value = me.email || '';
+  const a = (me.addresses || []).find(x => x.def) || (me.addresses || [])[0];
+  if (a) { $('fCity').value = a.city; $('fDistrict').value = a.district; $('fStreet').value = a.street; }
+}
+
 function totals(){
   const ship = document.querySelector('input[name=ship]:checked').value === 'exp' ? 35 : (sub >= FREE_SHIP ? 0 : SHIP_FEE);
   const cod = document.querySelector('input[name=pay]:checked').value === 'cod' ? 10 : 0;
@@ -463,6 +474,13 @@ form.addEventListener('submit', e => {
     pay: document.querySelector('input[name=pay]:checked').value
   };
   try { sessionStorage.setItem('mjnna-order', JSON.stringify(order)); } catch(err){}
+  addOrder(order);
+  if (me) {
+    me.addresses = me.addresses || [];
+    if (!me.addresses.some(a => a.street === order.street && a.district === order.district))
+      me.addresses.push({label: 'المنزل', city: order.city, district: order.district, street: order.street, def: !me.addresses.length});
+    saveUser(me);
+  }
   saveCart([]);
   location.href = 'order.html';
 });

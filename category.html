@@ -217,7 +217,6 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   .search button span{display:none}
   .search button{padding-inline:16px}
   .act{padding:8px}
-  .act.acc-link{display:none}
   .page-head h1{font-size:23px}
   .chips{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
@@ -360,7 +359,7 @@ const TYPE = TYPES[params.get('c')] ? params.get('c') : '';
 const Q = (params.get('q') || '').trim();
 const PRICES = [['u200','أقل من 200 ر.س', p => p < 200], ['200-400','200 – 400 ر.س', p => p >= 200 && p <= 400], ['o400','أكثر من 400 ر.س', p => p > 400]];
 const state = {dept: new Set(DEPTS[params.get('d')] ? [params.get('d')] : []), price: new Set(), sale: false, sort: 'rank'};
-const wish = new Set();
+const wish = new Set(getWish());
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function url(c, d){ const u = new URLSearchParams(); if (c) u.set('c', c); if (d) u.set('d', d); const s = u.toString(); return 'category.html' + (s ? '?' + s : ''); }
@@ -444,8 +443,8 @@ document.addEventListener('click', e => {
   else if (b.dataset.wish) {
     const id = b.dataset.wish, on = !wish.has(id);
     on ? wish.add(id) : wish.delete(id);
+    toggleWish(id, on);
     b.setAttribute('aria-pressed', on);
-    const wc = $('wishCount'); wc.textContent = wish.size; wc.dataset.n = wish.size;
     toast(on ? 'أُضيف إلى المفضلة' : 'أُزيل من المفضلة');
   }
   else if (b.dataset.rmf) {

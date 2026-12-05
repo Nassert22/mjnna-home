@@ -246,7 +246,6 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   .search button span{display:none}
   .search button{padding-inline:16px}
   .act{padding:8px}
-  .act.acc-link{display:none}
   .gallery{grid-template-columns:1fr;margin-inline:calc(-1 * var(--gutter))}
   .stage{border-radius:0;order:1}
   .thumbs{order:2;flex-direction:row;padding-inline:var(--gutter);overflow-x:auto;scrollbar-width:none;padding-block:3px}
@@ -555,10 +554,10 @@ document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click',
   toast('تمت الإضافة إلى السلة');
 }));
 const wish = document.getElementById('wish');
+wish.setAttribute('aria-pressed', getWish().includes('bag'));
 wish.onclick = () => {
-  const on = wish.getAttribute('aria-pressed') !== 'true';
+  const on = toggleWish('bag');
   wish.setAttribute('aria-pressed', on);
-  wishCount.textContent = on ? 1 : 0; wishCount.dataset.n = on ? 1 : 0;
   toast(on ? 'أُضيفت إلى المفضلة' : 'أُزيلت من المفضلة');
 };
 

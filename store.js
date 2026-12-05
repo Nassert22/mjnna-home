@@ -51,4 +51,82 @@ function updateBadge(c){
   el.textContent = n; el.dataset.n = n;
 }
 function sar(n){ return n.toLocaleString('ar-SA-u-nu-latn', {maximumFractionDigits:2}); }
-document.addEventListener('DOMContentLoaded', () => updateBadge());
+// ===== المفضلة =====
+const WISH_KEY = 'mjnna-wish';
+function getWish(){
+  try { return (JSON.parse(localStorage.getItem(WISH_KEY)) || []).filter(id => CATALOG[id]); } catch(e){ return []; }
+}
+function saveWish(w){
+  try { localStorage.setItem(WISH_KEY, JSON.stringify(w)); } catch(e){}
+  updateWishBadge(w);
+}
+function toggleWish(id, force){
+  const w = getWish(), i = w.indexOf(id);
+  const on = force === undefined ? i < 0 : force;
+  if (on && i < 0) w.unshift(id);
+  if (!on && i >= 0) w.splice(i, 1);
+  saveWish(w);
+  return on;
+}
+function updateWishBadge(w){
+  const el = document.getElementById('wishCount');
+  if (!el) return;
+  const n = (w || getWish()).length;
+  el.textContent = n; el.dataset.n = n;
+}
+
+// ===== الحساب =====
+const USER_KEY = 'mjnna-user';
+function getProfile(){ try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch(e){ return null; } }
+function getUser(){ const u = getProfile(); return u && u.loggedIn ? u : null; }
+function saveUser(u){ try { localStorage.setItem(USER_KEY, JSON.stringify(u)); } catch(e){} }
+function logout(){ const u = getProfile(); if (u) { u.loggedIn = false; saveUser(u); } }
+
+// ===== الطلبات =====
+const ORDERS_KEY = 'mjnna-orders', DAY = 864e5;
+function orderOf(no, daysAgo, items, extra){
+  const sub = items.reduce((s, l) => s + CATALOG[l.id].price * l.qty, 0);
+  const save = items.reduce((s, l) => s + ((CATALOG[l.id].old || CATALOG[l.id].price) - CATALOG[l.id].price) * l.qty, 0);
+  const shipFee = sub >= FREE_SHIP ? 0 : SHIP_FEE;
+  return {no, date: Date.now() - daysAgo * DAY, items, sub, save, shipFee, cod: 0, total: sub + shipFee, ship: 'std',
+    city: 'الرياض', district: 'الملقا', street: 'طريق أنس بن مالك، مبنى 8', sample: true, ...extra};
+}
+const SAMPLE_ORDERS = [
+  orderOf('MJ-418207', 12, [{id:'dress', qty:1}, {id:'shoes', qty:1}], {pay:'card'}),
+  orderOf('MJ-397551', 41, [{id:'watch', qty:1}, {id:'eyewear', qty:1}], {pay:'apple'})
+];
+function getOrders(){
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch(e){}
+  return [...saved.filter(o => o.items.every(l => CATALOG[l.id])), ...SAMPLE_ORDERS].sort((a, b) => b.date - a.date);
+}
+function addOrder(o){
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch(e){}
+  saved.unshift(o);
+  try { localStorage.setItem(ORDERS_KEY, JSON.stringify(saved.slice(0, 20))); } catch(e){}
+}
+// حالة الطلب حسب عمره
+function orderStatus(o){
+  const age = (Date.now() - o.date) / DAY;
+  if (age > 5) return {key:'delivered', step:3, label:'تم التوصيل'};
+  if (age > 1) return {key:'shipped', step:2, label:'تم الشحن'};
+  return {key:'processing', step:1, label:'قيد التجهيز'};
+}
+
+// ===== روابط الهيدر والفوتر =====
+function wireLinks(){
+  const u = getUser();
+  document.querySelectorAll('.act.acc, .act.acc-link').forEach(a => {
+    a.href = u ? 'account.html' : 'login.html';
+    a.setAttribute('aria-label', u ? 'حسابي' : 'دخول / تسجيل');
+    const l = a.querySelector('.lbl'); if (l) l.textContent = u ? 'حسابي' : 'دخول / تسجيل';
+  });
+  document.querySelectorAll('.act[aria-label="المفضلة"]').forEach(a => a.href = 'account.html#wishlist');
+  document.querySelectorAll('footer a').forEach(a => {
+    const t = a.textContent.trim();
+    if (t === 'حسابي') a.href = 'account.html';
+    else if (t === 'الطلبات') a.href = 'account.html#orders';
+  });
+}
+document.addEventListener('DOMContentLoaded', () => { updateBadge(); updateWishBadge(); wireLinks(); });

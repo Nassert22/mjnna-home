@@ -156,7 +156,6 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   .search button span{display:none}
   .search button{padding-inline:16px}
   .act{padding:8px}
-  .act.acc-link{display:none}
   .done-wrap{margin-top:20px}
   .hero-ok{padding:28px 18px}
   .hero-ok h1{font-size:22px}
@@ -295,7 +294,7 @@ if (!o) {
 
     <div class="next">
       <a class="btn btn-mint" href="category.html">متابعة التسوق</a>
-      <a class="btn btn-line" href="index.html">الصفحة الرئيسية</a>
+      <a class="btn btn-line" href="account.html#orders">طلباتي</a>
     </div>`;
   $('copy').onclick = () => { navigator.clipboard?.writeText(o.no).then(() => toast('تم نسخ رقم الطلب'), () => {}); };
 }
