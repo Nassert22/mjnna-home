@@ -140,7 +140,7 @@ function payLogos(list, small){
   const h = small ? 24 : 30;
   return list.split(/\s+/).filter(k => PAY_SVG[k]).map(k => k === 'apple'
     ? `<span style="display:inline-flex;height:${h}px;line-height:0;background:#fff;border-radius:5px">${PAY_SVG.apple.replace('<svg ', `<svg height="${h}" `)}</span>`
-    : `<span style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:${h}px;width:${Math.round(h * 1.55)}px;padding:0 ${small ? 4 : 6}px;background:#fff;border:1px solid #d9dce1;border-radius:5px;line-height:0">${PAY_SVG[k].replace('<svg ', `<svg width="100%" height="${Math.round(h * (k === 'mc' ? .62 : .5))}" `)}</span>`
+    : `<span style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:${h}px;width:${Math.round(h * 1.55)}px;padding:0 ${small ? 4 : 6}px;background:#fff;border:1px solid #d9dce1;border-radius:5px;line-height:0">${PAY_SVG[k].replace('<svg ', `<svg width="100%" height="${Math.round(h * (k === 'visa' ? .5 : .64))}" `)}</span>`
   ).join('');
 }
 function fillPayLogos(){
