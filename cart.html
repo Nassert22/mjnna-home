@@ -278,9 +278,9 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
 <header class="site">
   <div class="wrap head-row">
     <a class="logo" href="index.html"><img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة - الرئيسية" width="40" height="33"></a>
-    <form class="search" role="search" action="product.html">
+    <form class="search" role="search" action="category.html">
       <label class="sr" for="q">ابحث في أزياء مجنة</label>
-      <input id="q" type="search" placeholder="ابحث عن فستان، حذاء، حقيبة، ساعة…">
+      <input id="q" name="q" type="search" placeholder="ابحث عن فستان، حذاء، حقيبة، ساعة…">
       <button type="submit"><i data-lucide="search"></i><span>بحث</span></button>
     </form>
     <div class="actions">
@@ -292,15 +292,15 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   <nav class="cat-nav" aria-label="الأقسام">
     <div class="wrap">
       <a class="all" href="index.html#cats"><i data-lucide="menu"></i> كل الأقسام</a>
-      <a href="index.html#women">نسائي</a>
-      <a href="index.html#men">رجالي</a>
-      <a href="index.html#kids">أطفال</a>
-      <a href="product.html">ملابس</a>
-      <a href="product.html">أحذية</a>
-      <a href="product.html">حقائب</a>
-      <a href="product.html">ساعات</a>
-      <a href="product.html">مجوهرات</a>
-      <a href="product.html">نظارات</a>
+      <a href="category.html?d=women">نسائي</a>
+      <a href="category.html?d=men">رجالي</a>
+      <a href="category.html?d=kids">أطفال</a>
+      <a href="category.html?c=clothing">ملابس</a>
+      <a href="category.html?c=shoes">أحذية</a>
+      <a href="category.html?c=bags">حقائب</a>
+      <a href="category.html?c=watches">ساعات</a>
+      <a href="category.html?c=jewelry">مجوهرات</a>
+      <a href="category.html?c=eyewear">نظارات</a>
     </div>
   </nav>
 </header>
@@ -342,7 +342,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
       <a class="btn btn-mint" href="#" id="checkout"><i data-lucide="lock"></i> إتمام الطلب</a>
       <div class="pay" aria-label="طرق الدفع"><span>مدى</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span></div>
       <p class="secure"><i data-lucide="shield-check"></i> بياناتك محمية وعملية الدفع مشفّرة</p>
-      <a class="back" href="index.html"><i data-lucide="arrow-right"></i> كمّلي التسوق</a>
+      <a class="back" href="category.html"><i data-lucide="arrow-right"></i> كمّلي التسوق</a>
     </aside>
   </div>
 
@@ -356,7 +356,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
   <section class="block" aria-labelledby="more-h">
     <div class="sec-head">
       <div><h2 id="more-h">قد يعجبك أيضًا</h2><p>قطع تكمّل اللي في سلتك</p></div>
-      <a class="link-more" href="index.html#women">كل النسائي <i data-lucide="arrow-left"></i></a>
+      <a class="link-more" href="category.html?d=women">كل النسائي <i data-lucide="arrow-left"></i></a>
     </div>
     <div class="rail" id="rail"></div>
   </section>
@@ -466,7 +466,7 @@ function render(){
 
   // قد يعجبك
   const inCart = new Set(cart.map(l => l.id));
-  $('rail').innerHTML = Object.entries(CATALOG).filter(([id]) => id !== 'bag').map(([id, p]) => `
+  $('rail').innerHTML = Object.entries(CATALOG).filter(([id]) => id !== 'bag').slice(0, 4).map(([id, p]) => `
     <article class="card">
       <a href="${p.href}" class="ph"><img loading="lazy" src="${p.img}" alt="${esc(p.name)}"></a>
       ${inCart.has(id)
