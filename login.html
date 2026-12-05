@@ -101,7 +101,7 @@ header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bott
 .field input:focus{border-color:var(--teal-700)}
 .phone{display:flex;direction:ltr;height:52px;border:1.5px solid var(--mist);border-radius:14px;overflow:hidden;transition:border-color .15s}
 .phone:focus-within{border-color:var(--teal-700)}
-.phone span{display:flex;align-items:center;gap:6px;padding-inline:14px;background:var(--bone);font-weight:600;font-size:15px;color:var(--graphite);border-inline-end:1.5px solid var(--mist)}
+.phone span{flex:none;white-space:nowrap;display:flex;align-items:center;gap:6px;padding-inline:14px;background:var(--bone);font-weight:600;font-size:15px;color:var(--graphite);border-inline-end:1.5px solid var(--mist)}
 .phone input{border:0;border-radius:0;height:100%;letter-spacing:.04em}
 .field .err{display:none;font-size:13px;color:var(--sale);align-items:center;gap:4px}
 .field .err svg.lucide{width:14px;height:14px}
@@ -250,7 +250,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
         <p class="sub">اكتب رقم جوالك ونرسل لك رمز تحقق.</p>
         <div class="field" id="phoneField">
           <label for="phone">رقم الجوال</label>
-          <div class="phone"><span>🇸🇦 +966</span><input id="phone" type="tel" inputmode="numeric" placeholder="5XXXXXXXX" autocomplete="tel-national" maxlength="10" aria-describedby="phoneErr"></div>
+          <div class="phone"><span>+966</span><input id="phone" type="tel" inputmode="numeric" placeholder="5XXXXXXXX" autocomplete="tel-national" maxlength="10" aria-describedby="phoneErr"></div>
           <span class="err" id="phoneErr"><i data-lucide="alert-circle"></i> اكتب رقم جوال سعودي صحيح يبدأ بـ5</span>
         </div>
         <button class="btn btn-dark" type="submit">إرسال رمز التحقق</button>

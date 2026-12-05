@@ -84,7 +84,7 @@ header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bott
 .avatar{width:52px;height:52px;border-radius:50%;background:var(--teal-900);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;flex:none}
 .me div{min-width:0}
 .me b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.me span{font-size:13px;color:var(--slate);direction:ltr;unicode-bidi:isolate}
+.me div span{font-size:13px;color:var(--slate);direction:ltr;unicode-bidi:isolate}
 .tabs{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .tabs a,.tabs button{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;border-radius:12px;background:none;font:inherit;font-size:15px;font-weight:500;color:var(--graphite);cursor:pointer;text-align:start}
 .tabs a:hover,.tabs button:hover{background:var(--bone);color:var(--ink)}
@@ -338,17 +338,17 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
     </aside>
 
     <div>
-      <section class="pane" id="orders" aria-labelledby="h-orders">
+      <section class="pane" id="pane-orders" aria-labelledby="h-orders">
         <div class="pane-head"><div><h1 id="h-orders">طلباتي</h1><p>تابع حالة طلباتك واطلب منتجاتك مرة ثانية بسهولة.</p></div></div>
         <div class="orders" id="orderList"></div>
       </section>
 
-      <section class="pane" id="wishlist" aria-labelledby="h-wish" hidden>
+      <section class="pane" id="pane-wishlist" aria-labelledby="h-wish" hidden>
         <div class="pane-head"><div><h1 id="h-wish">المفضلة</h1><p id="wishSub"></p></div></div>
         <div id="wishBody"></div>
       </section>
 
-      <section class="pane" id="addresses" aria-labelledby="h-addr" hidden>
+      <section class="pane" id="pane-addresses" aria-labelledby="h-addr" hidden>
         <div class="pane-head">
           <div><h1 id="h-addr">العناوين</h1><p>عناوينك المحفوظة تنعبّى تلقائيًا عند إتمام الطلب.</p></div>
           <button class="btn btn-dark btn-sm" type="button" id="addAddr"><i data-lucide="plus"></i> إضافة عنوان</button>
@@ -378,7 +378,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
         <div id="addrBody"></div>
       </section>
 
-      <section class="pane" id="profile" aria-labelledby="h-prof" hidden>
+      <section class="pane" id="pane-profile" aria-labelledby="h-prof" hidden>
         <div class="pane-head"><div><h1 id="h-prof">بياناتي</h1><p id="sinceTxt"></p></div></div>
         <form class="card" id="profForm" novalidate>
           <h2>المعلومات الشخصية</h2>
@@ -432,11 +432,8 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
 <script>
 const $ = id => document.getElementById(id);
 const user = getUser();
-if (!user) {
-  location.replace('login.html?next=' + encodeURIComponent('account.html' + (/^#[a-z]+$/.test(location.hash) ? location.hash : '')));
-  throw new Error('login required');
-}
-user.addresses = user.addresses || [];
+if (!user) location.replace('login.html?next=' + encodeURIComponent('account.html' + (/^#[a-z]+$/.test(location.hash) ? location.hash : '')));
+else user.addresses = user.addresses || [];
 
 function esc(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 const icons = () => window.lucide && lucide.createIcons();
@@ -454,7 +451,7 @@ function renderMe(){
 const TABS = ['orders', 'wishlist', 'addresses', 'profile'];
 function route(){
   const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'orders';
-  TABS.forEach(id => $(id).hidden = id !== t);
+  TABS.forEach(id => $('pane-' + id).hidden = id !== t);
   document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const cur = document.querySelector(`[data-tab="${t}"]`);
   if (cur && matchMedia('(max-width:900px)').matches) cur.scrollIntoView({inline:'center', block:'nearest'});
@@ -598,7 +595,7 @@ $('profForm').addEventListener('submit', e => {
 
 $('logout').onclick = () => { logout(); location.href = 'index.html'; };
 
-renderMe(); renderOrders(); renderWish(); renderAddr(); fillProfile(); route(); icons();
+if (user) { renderMe(); renderOrders(); renderWish(); renderAddr(); fillProfile(); route(); icons(); }
 
 const toastEl = $('toast');
 let tt;
