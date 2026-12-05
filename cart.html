@@ -339,7 +339,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
       </dl>
       <div class="grand"><span>الإجمالي</span><b id="sumTotal">0 <small>ر.س</small></b></div>
       <p class="vat" id="sumVat"></p>
-      <a class="btn btn-mint" href="#" id="checkout"><i data-lucide="lock"></i> إتمام الطلب</a>
+      <a class="btn btn-mint" href="checkout.html" id="checkout"><i data-lucide="lock"></i> إتمام الطلب</a>
       <div class="pay" aria-label="طرق الدفع"><span>مدى</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span></div>
       <p class="secure"><i data-lucide="shield-check"></i> بياناتك محمية وعملية الدفع مشفّرة</p>
       <a class="back" href="category.html"><i data-lucide="arrow-right"></i> كمّلي التسوق</a>
@@ -364,7 +364,7 @@ footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
 
 <div class="sticky-pay" id="stickyPay">
   <div class="p"><b id="stickyTotal">0 ر.س</b><span>شامل الضريبة</span></div>
-  <a class="btn btn-mint" href="#" id="checkout2">إتمام الطلب</a>
+  <a class="btn btn-mint" href="checkout.html" id="checkout2">إتمام الطلب</a>
 </div>
 
 <footer class="site">
@@ -511,7 +511,6 @@ $('couponForm').onsubmit = e => {
   const v = $('coupon').value.trim();
   $('couponMsg').textContent = v ? 'هذا الكود غير صالح أو منتهي.' : 'اكتبي كود الخصم أولًا.';
 };
-['checkout','checkout2'].forEach(id => $(id).onclick = e => { e.preventDefault(); toast('ننقلك لخطوة الشحن…'); });
 
 const toastEl = $('toast');
 let tt;

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إتمام الطلب | مجنة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-900:#17474f;
+  --teal-700:#1f6b73;
+  --mint:#2ecea0;
+  --mint-soft:#6dddbd;
+  --mint-50:#e8f8f2;
+  --ink:#151515;
+  --graphite:#4d4d4d;
+  --slate:#6b6b6b;
+  --mist:#e5e7eb;
+  --bone:#f3f4f5;
+  --paper:#ffffff;
+  --sale:#c8372d;
+  --r-card:16px; --r-tile:20px; --r-pill:999px;
+  --max:1280px; --gutter:24px;
+  --font:'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--teal-700);outline-offset:2px;border-radius:6px}
+svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
+
+/* ===== شريط الإعلان ===== */
+.announce{background:var(--mint);color:#0b2e2a;font-size:13px;font-weight:500}
+.announce .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.announce p{margin:0;display:flex;align-items:center;gap:8px}
+.announce nav{display:flex;gap:20px}
+.announce nav a{display:flex;align-items:center;gap:6px}
+.announce svg.lucide{width:16px;height:16px}
+
+/* ===== الهيدر ===== */
+header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--mist)}
+.head-row{display:flex;align-items:center;gap:24px;min-height:76px}
+.logo{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:14px;background:var(--teal-900)}
+.logo img{width:40px;height:auto}
+.search{flex:1;display:flex;align-items:center;height:48px;border:1.5px solid var(--teal-900);border-radius:var(--r-pill);overflow:hidden;background:var(--paper)}
+.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;padding-inline:20px;height:100%;background:transparent}
+.search input::placeholder{color:var(--slate)}
+.search button{height:100%;border:0;background:var(--teal-900);color:#fff;padding-inline:22px;display:flex;align-items:center;gap:8px;font-weight:500}
+.actions{display:flex;align-items:center;gap:6px}
+.act{display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:500;position:relative}
+.act:hover{background:var(--bone)}
+.act svg.lucide{width:22px;height:22px}
+.count{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--mint);color:#0b2e2a;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.count[data-n="0"]{display:none}
+.cat-nav{border-top:1px solid var(--mist)}
+.cat-nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-height:48px}
+.cat-nav .wrap::-webkit-scrollbar{display:none}
+.cat-nav a{white-space:nowrap;padding:6px 12px;border-radius:var(--r-pill);font-size:14px;font-weight:500;color:var(--graphite)}
+.cat-nav a:hover{background:var(--bone);color:var(--ink)}
+.cat-nav a.all{background:var(--teal-900);color:#fff;display:flex;align-items:center;gap:6px}
+.cat-nav a.on{background:var(--mint-50);color:var(--teal-900)}
+
+/* ===== أزرار ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding-inline:26px;border-radius:var(--r-pill);font-weight:600;font-size:15px;border:1.5px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn-mint{background:var(--mint);color:#0b2e2a}
+.btn-mint:hover{background:var(--mint-soft)}
+.btn-dark{background:var(--teal-900);color:#fff}
+.btn-dark:hover{background:var(--teal-700)}
+.btn-line{border-color:var(--mist);background:var(--paper)}
+.btn-line:hover{border-color:var(--ink)}
+
+
+/* ===== رأس الصفحة وخطوات الطلب ===== */
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px}
+.page-head h1{margin:0;font-size:28px;line-height:1.3}
+.steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--slate)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li+li::before{content:"";width:28px;height:1.5px;background:var(--mist)}
+.steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--mist);font-size:12.5px;font-weight:600}
+.steps b svg.lucide{width:14px;height:14px}
+.steps .done{color:var(--teal-700)}
+.steps .done b{background:var(--mint-50);border-color:var(--mint-50);color:var(--teal-900)}
+.steps .done a:hover{text-decoration:underline;text-underline-offset:3px}
+.steps .on{color:var(--ink);font-weight:600}
+.steps .on b{background:var(--teal-900);border-color:var(--teal-900);color:#fff}
+
+/* ===== التخطيط ===== */
+.co{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;margin-top:24px;align-items:start}
+.panel{border:1px solid var(--mist);border-radius:var(--r-tile);padding:24px;margin:0 0 16px;min-width:0}
+.panel legend{float:right;width:100%;padding:0;margin-bottom:18px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
+.panel legend+*{clear:both}
+.panel legend .n{width:30px;height:30px;border-radius:50%;background:var(--teal-900);color:#fff;display:grid;place-items:center;font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fields .full{grid-column:1/-1}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:14px;font-weight:600}
+.field label small{font-weight:400;color:var(--slate)}
+.field input,.field select,.field textarea{width:100%;min-width:0;height:48px;border:1.5px solid var(--mist);border-radius:12px;padding-inline:14px;font:inherit;color:var(--ink);background:var(--paper);outline:0;transition:border-color .15s}
+.field textarea{height:auto;min-height:84px;padding-block:12px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal-700)}
+.field input[dir="ltr"]{text-align:right}
+.field .err{display:none;font-size:12.5px;color:var(--sale);align-items:center;gap:4px}
+.field .err svg.lucide{width:14px;height:14px}
+.field.bad input,.field.bad select{border-color:var(--sale)}
+.field.bad .err{display:flex}
+.hint{font-size:12.5px;color:var(--slate)}
+
+/* بطاقات الاختيار */
+.choices{display:grid;gap:10px}
+.choice{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;border:1.5px solid var(--mist);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.choice:hover{border-color:var(--graphite)}
+.choice input{width:20px;height:20px;margin:0;accent-color:var(--teal-900)}
+.choice:has(input:checked){border-color:var(--teal-900);background:var(--mint-50)}
+.choice:has(input:focus-visible){outline:2px solid var(--teal-700);outline-offset:2px}
+.choice b{display:block;font-size:15px}
+.choice span{font-size:13px;color:var(--slate)}
+.choice .price{font-weight:700;font-size:14px;white-space:nowrap}
+.choice .price.free{color:#13795b}
+.choice .logos{display:flex;gap:4px}
+.choice .logos i{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--mist);background:#fff;border-radius:6px;padding:2px 6px;color:var(--graphite)}
+.pay-note{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;font-size:13px;color:var(--graphite);background:var(--bone);border-radius:12px;padding:10px 12px}
+.pay-note svg.lucide{width:18px;height:18px;color:var(--teal-700);margin-top:1px}
+
+/* ملخص الطلب */
+.summary{position:sticky;top:148px;border:1px solid var(--mist);border-radius:var(--r-tile);padding:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.summary h2{margin:0;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.summary h2 a{font-size:13px;font-weight:600;color:var(--teal-700)}
+.summary h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-height:280px;overflow:auto}
+.items li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.items .ph{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--bone)}
+.items .ph img{width:100%;height:100%;object-fit:cover}
+.items .q{position:absolute;top:2px;inset-inline-start:2px;min-width:20px;height:20px;border-radius:10px;background:var(--teal-900);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.items b{display:block;font-size:13.5px;font-weight:500;line-height:1.4}
+.items small{font-size:12px;color:var(--slate)}
+.items .t{font-weight:700;font-size:14px;white-space:nowrap}
+.rows{margin:0;display:grid;gap:10px;font-size:14px;padding-top:14px;border-top:1px solid var(--mist)}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows dt{color:var(--graphite)}
+.rows dd{margin:0;font-weight:600}
+.rows .free{color:#13795b}
+.rows .save dd{color:var(--sale)}
+.grand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px;border-top:1px solid var(--mist)}
+.grand span{font-weight:600}
+.grand b{font-size:24px}
+.grand b small{font-size:14px}
+.vat{margin:-10px 0 0;font-size:12.5px;color:var(--slate)}
+.summary .btn{width:100%}
+.terms{margin:0;font-size:12px;color:var(--slate);text-align:center}
+.terms a{color:var(--teal-700);text-decoration:underline;text-underline-offset:2px}
+.secure{margin:0;font-size:12.5px;color:var(--slate);display:flex;align-items:center;justify-content:center;gap:6px}
+.secure svg.lucide{width:16px;height:16px;color:var(--teal-700)}
+
+.sticky-pay{display:none}
+
+/* ===== الفوتر ===== */
+footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px;padding-block:48px 32px}
+.foot>*{min-width:0}
+.foot h3{margin:0 0 14px;color:#fff;font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot .about img{height:52px;width:auto;margin-bottom:14px}
+.foot .about p{margin:0;font-size:14px;max-width:34ch}
+.news{display:flex;height:46px;border-radius:var(--r-pill);background:#fff;overflow:hidden;margin-top:6px}
+.news input{flex:1;min-width:0;width:0;border:0;outline:0;font:inherit;padding-inline:16px;color:var(--ink)}
+.news button{border:0;background:var(--mint);color:#0b2e2a;font-weight:600;padding-inline:18px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-block:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:10px 18px;font-size:14px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg.lucide{color:var(--mint)}
+
+
+/* ===== متجاوب ===== */
+@media (max-width:1100px){ .co{grid-template-columns:minmax(0,1fr) 340px;gap:24px} }
+@media (max-width:900px){
+  :root{--gutter:16px}
+  .co{grid-template-columns:1fr}
+  .summary{position:static}
+  .foot{grid-template-columns:1fr 1fr}
+  .act .lbl{display:none}
+}
+@media (max-width:640px){
+  .announce nav{display:none}
+  .announce .wrap{justify-content:center}
+  .head-row{flex-wrap:wrap;gap:8px 12px;padding-block:10px;min-height:0}
+  header.site{position:static}
+  .logo{order:1;width:44px;height:44px;border-radius:12px}
+  .logo img{width:32px}
+  .actions{order:2;margin-inline-start:auto}
+  .search{order:3;flex-basis:100%;height:44px}
+  .search button span{display:none}
+  .search button{padding-inline:16px}
+  .act{padding:8px}
+  .act.acc-link{display:none}
+  .page-head{margin-top:20px}
+  .page-head h1{font-size:22px}
+  .steps{font-size:12.5px;gap:6px}
+  .steps li+li::before{width:14px}
+  .steps b{width:22px;height:22px;font-size:11.5px}
+  .panel{padding:18px;border-radius:var(--r-card)}
+  .panel legend{font-size:16px}
+  .fields{grid-template-columns:1fr}
+  .choice{padding:14px;gap:12px}
+  .summary{padding:18px}
+  .summary .btn.main{display:none}
+  .foot{grid-template-columns:1fr;gap:24px}
+  .sticky-pay{display:flex;align-items:center;gap:12px;position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--mist);padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom))}
+  .sticky-pay .p{line-height:1.2}
+  .sticky-pay .p b{display:block;font-size:18px}
+  .sticky-pay .p span{font-size:12px;color:var(--slate)}
+  .sticky-pay .btn{flex:1;height:46px}
+  footer.site{padding-bottom:72px}
+  .toast{bottom:88px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <p><i data-lucide="truck"></i> توصيل لجميع مناطق المملكة · دفع آمن</p>
+    <nav aria-label="روابط سريعة">
+      <a href="index.html#seller"><i data-lucide="store"></i> سجّل كتاجر</a>
+      <a href="#"><i data-lucide="headphones"></i> المساعدة</a>
+      <a href="#">SAR · العربية</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap head-row">
+    <a class="logo" href="index.html"><img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة - الرئيسية" width="40" height="33"></a>
+    <form class="search" role="search" action="category.html">
+      <label class="sr" for="q">ابحث في أزياء مجنة</label>
+      <input id="q" name="q" type="search" placeholder="ابحث عن فستان، حذاء، حقيبة، ساعة…">
+      <button type="submit"><i data-lucide="search"></i><span>بحث</span></button>
+    </form>
+    <div class="actions">
+      <a class="act acc-link" href="#"><i data-lucide="user"></i><span class="lbl">دخول / تسجيل</span></a>
+      <a class="act" href="#" aria-label="المفضلة"><i data-lucide="heart"></i><span class="count" id="wishCount" data-n="0">0</span></a>
+      <a class="act" href="cart.html" aria-label="السلة"><i data-lucide="shopping-bag"></i><span class="lbl">السلة</span><span class="count" id="cartCount" data-n="0">0</span></a>
+    </div>
+  </div>
+  <nav class="cat-nav" aria-label="الأقسام">
+    <div class="wrap">
+      <a class="all" href="index.html#cats"><i data-lucide="menu"></i> كل الأقسام</a>
+      <a href="category.html?d=women">نسائي</a>
+      <a href="category.html?d=men">رجالي</a>
+      <a href="category.html?d=kids">أطفال</a>
+      <a href="category.html?c=clothing">ملابس</a>
+      <a href="category.html?c=shoes">أحذية</a>
+      <a href="category.html?c=bags">حقائب</a>
+      <a href="category.html?c=watches">ساعات</a>
+      <a href="category.html?c=jewelry">مجوهرات</a>
+      <a href="category.html?c=eyewear">نظارات</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>إتمام الطلب</h1>
+    <ol class="steps" aria-label="خطوات الطلب">
+      <li class="done"><b><i data-lucide="check"></i></b> <a href="cart.html">السلة</a></li>
+      <li class="on" id="stepShip" aria-current="step"><b>2</b> الشحن</li>
+      <li id="stepPay"><b>3</b> الدفع</li>
+    </ol>
+  </div>
+
+  <form class="co" id="coForm" novalidate>
+    <div>
+      <fieldset class="panel" id="secContact">
+        <legend><span class="n">1</span> معلومات التواصل</legend>
+        <div class="fields">
+          <div class="field"><label for="fName">الاسم الكامل</label><input id="fName" name="name" autocomplete="name" required><span class="err"><i data-lucide="alert-circle"></i> اكتب اسمك الكامل</span></div>
+          <div class="field"><label for="fPhone">رقم الجوال</label><input id="fPhone" name="phone" type="tel" inputmode="numeric" dir="ltr" placeholder="05XXXXXXXX" autocomplete="tel" required pattern="05[0-9]{8}"><span class="err"><i data-lucide="alert-circle"></i> رقم الجوال لازم يبدأ بـ05 ويكون 10 أرقام</span></div>
+          <div class="field full"><label for="fEmail">البريد الإلكتروني <small>(اختياري، لإرسال الفاتورة)</small></label><input id="fEmail" name="email" type="email" dir="ltr" autocomplete="email"><span class="err"><i data-lucide="alert-circle"></i> البريد الإلكتروني غير صحيح</span></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="panel" id="secAddress">
+        <legend><span class="n">2</span> عنوان التوصيل</legend>
+        <div class="fields">
+          <div class="field"><label for="fCity">المدينة</label>
+            <select id="fCity" name="city" required>
+              <option value="">اختر المدينة</option>
+              <option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الدمام</option><option>الخبر</option><option>الطائف</option><option>بريدة</option><option>أبها</option><option>تبوك</option><option>حائل</option><option>جازان</option>
+            </select><span class="err"><i data-lucide="alert-circle"></i> اختر المدينة</span></div>
+          <div class="field"><label for="fDistrict">الحي</label><input id="fDistrict" name="district" required><span class="err"><i data-lucide="alert-circle"></i> اكتب اسم الحي</span></div>
+          <div class="field full"><label for="fStreet">الشارع ورقم المبنى</label><input id="fStreet" name="street" autocomplete="address-line1" required><span class="err"><i data-lucide="alert-circle"></i> اكتب الشارع ورقم المبنى</span></div>
+          <div class="field full"><label for="fNotes">ملاحظات للمندوب <small>(اختياري)</small></label><textarea id="fNotes" name="notes" placeholder="مثلًا: بجانب المسجد، البوابة الجانبية"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="panel" id="secShip">
+        <legend><span class="n">3</span> طريقة الشحن</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="ship" value="std" checked><div><b>توصيل عادي</b><span>خلال 2–4 أيام عمل</span></div><span class="price" id="stdPrice"></span></label>
+          <label class="choice"><input type="radio" name="ship" value="exp"><div><b>توصيل سريع</b><span>خلال يوم عمل واحد (المدن الرئيسية)</span></div><span class="price">35 ر.س</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="panel" id="secPay">
+        <legend><span class="n">4</span> طريقة الدفع</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="pay" value="card" checked><div><b>مدى / بطاقة ائتمانية</b><span>فيزا، ماستركارد، مدى</span></div><span class="logos"><i>مدى</i><i>VISA</i><i>MC</i></span></label>
+          <label class="choice"><input type="radio" name="pay" value="apple"><div><b>Apple Pay</b><span>ادفع بضغطة من جهازك</span></div><span class="logos"><i>Pay</i></span></label>
+          <label class="choice"><input type="radio" name="pay" value="cod"><div><b>الدفع عند الاستلام</b><span>نقدًا أو بالشبكة عند وصول الطلب</span></div><span class="price">+10 ر.س</span></label>
+        </div>
+        <p class="pay-note" id="payNote"><i data-lucide="lock"></i> <span></span></p>
+      </fieldset>
+    </div>
+
+    <aside class="summary" aria-labelledby="sum-h">
+      <h2 id="sum-h">ملخص الطلب <a href="cart.html">تعديل</a></h2>
+      <ul class="items" id="items"></ul>
+      <dl class="rows">
+        <div><dt>المجموع</dt><dd id="sSub"></dd></div>
+        <div class="save" id="sSaveRow"><dt>وفّرت</dt><dd id="sSave"></dd></div>
+        <div><dt>الشحن</dt><dd id="sShip"></dd></div>
+        <div id="sCodRow"><dt>رسوم الدفع عند الاستلام</dt><dd>10 ر.س</dd></div>
+      </dl>
+      <div class="grand"><span>الإجمالي</span><b id="sTotal"></b></div>
+      <p class="vat" id="sVat"></p>
+      <button type="submit" class="btn btn-mint main"><i data-lucide="lock"></i> تأكيد الطلب</button>
+      <p class="terms">بتأكيد الطلب أنت توافق على <a href="#">الشروط والأحكام</a> و<a href="#">سياسة الاسترجاع</a>.</p>
+      <p class="secure"><i data-lucide="shield-check"></i> بياناتك محمية وعملية الدفع مشفّرة</p>
+    </aside>
+
+    <div class="sticky-pay">
+      <div class="p"><b id="stickyTotal"></b><span>شامل الضريبة</span></div>
+      <button type="submit" class="btn btn-mint">تأكيد الطلب</button>
+    </div>
+  </form>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="about">
+      <img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة">
+      <p>وجهتك للأزياء والإكسسوارات للرجال والنساء والأطفال.</p>
+    </div>
+    <div>
+      <h3>معلومات</h3>
+      <ul><li><a href="#">من نحن</a></li><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">سياسة الاسترجاع</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">أسئلة عامة</a></li></ul>
+    </div>
+    <div>
+      <h3>حسابي</h3>
+      <ul><li><a href="#">حسابي</a></li><li><a href="#">الطلبات</a></li><li><a href="#">التحميلات</a></li><li><a href="#">المسترجعات</a></li><li><a href="index.html#seller">سجّل كتاجر</a></li></ul>
+    </div>
+    <div>
+      <h3>وصلتك الإطلالات الجديدة أولًا</h3>
+      <p style="margin:0;font-size:14px">اشترك في نشرتنا البريدية لتصلك أحدث الأزياء والعروض.</p>
+      <form class="news" onsubmit="event.preventDefault();toast('تم الاشتراك، شكرًا لك')">
+        <label class="sr" for="em">البريد الإلكتروني</label>
+        <input id="em" type="email" placeholder="بريدك الإلكتروني" required>
+        <button type="submit">اشترك</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 مجنة. جميع الحقوق محفوظة.</span>
+    <span>الأسعار شاملة ضريبة القيمة المضافة</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="check-circle-2"></i><span></span></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="store.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+if (window.lucide) lucide.createIcons();
+const cart = getCart();
+if (!cart.length) location.replace('cart.html');
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const sub = cart.reduce((s, l) => s + CATALOG[l.id].price * l.qty, 0);
+const save = cart.reduce((s, l) => s + ((CATALOG[l.id].old || CATALOG[l.id].price) - CATALOG[l.id].price) * l.qty, 0);
+const PAY_NOTES = {
+  card: 'بعد تأكيد الطلب تنتقل لصفحة الدفع الآمنة وتدخل بيانات بطاقتك هناك.',
+  apple: 'بعد تأكيد الطلب يطلب منك جهازك تأكيد الدفع عبر Apple Pay.',
+  cod: 'تدفع المبلغ للمندوب عند استلام الطلب، وتنضاف رسوم 10 ر.س.'
+};
+
+$('items').innerHTML = cart.map(l => {
+  const p = CATALOG[l.id];
+  const opts = [l.color, l.size].filter(Boolean).join(' · ');
+  return `<li><span class="ph"><img src="${p.img}" alt=""><span class="q">${l.qty}</span></span><div><b>${esc(p.name)}</b>${opts ? `<small>${esc(opts)}</small>` : ''}</div><span class="t">${sar(p.price * l.qty)} ر.س</span></li>`;
+}).join('');
+$('stdPrice').textContent = sub >= FREE_SHIP ? 'مجاني' : SHIP_FEE + ' ر.س';
+$('stdPrice').classList.toggle('free', sub >= FREE_SHIP);
+
+function totals(){
+  const ship = document.querySelector('input[name=ship]:checked').value === 'exp' ? 35 : (sub >= FREE_SHIP ? 0 : SHIP_FEE);
+  const cod = document.querySelector('input[name=pay]:checked').value === 'cod' ? 10 : 0;
+  return {ship, cod, total: sub + ship + cod};
+}
+function render(){
+  const t = totals();
+  $('sSub').textContent = sar(sub) + ' ر.س';
+  $('sSaveRow').hidden = !save; $('sSave').textContent = '- ' + sar(save) + ' ر.س';
+  $('sShip').textContent = t.ship ? sar(t.ship) + ' ر.س' : 'مجاني';
+  $('sShip').className = t.ship ? '' : 'free';
+  $('sCodRow').hidden = !t.cod;
+  $('sTotal').innerHTML = sar(t.total) + ' <small>ر.س</small>';
+  $('sVat').textContent = 'شامل ضريبة القيمة المضافة (' + sar(Math.round(t.total * 15 / 115 * 100) / 100) + ' ر.س)';
+  $('stickyTotal').textContent = sar(t.total) + ' ر.س';
+  $('payNote').querySelector('span').textContent = PAY_NOTES[document.querySelector('input[name=pay]:checked').value];
+}
+document.querySelectorAll('input[name=ship],input[name=pay]').forEach(r => r.addEventListener('change', render));
+render();
+
+// خطوة "الدفع" تتفعّل لما توصل لقسم الدفع
+new IntersectionObserver(([e]) => {
+  const pay = e.isIntersecting || e.boundingClientRect.top < 0;
+  $('stepShip').classList.toggle('on', !pay); $('stepShip').classList.toggle('done', pay);
+  $('stepPay').classList.toggle('on', pay);
+  $(pay ? 'stepPay' : 'stepShip').setAttribute('aria-current', 'step');
+  $(pay ? 'stepShip' : 'stepPay').removeAttribute('aria-current');
+}, {rootMargin: '0px 0px -40% 0px'}).observe($('secPay'));
+
+// التحقق من الحقول
+const form = $('coForm');
+function check(el){
+  const f = el.closest('.field'); if (!f) return true;
+  if (el.id === 'fPhone') el.value = el.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+  const ok = el.checkValidity() && (!el.required || el.value.trim());
+  f.classList.toggle('bad', !ok);
+  el.setAttribute('aria-invalid', !ok);
+  const err = f.querySelector('.err');
+  if (err) { err.id = err.id || el.id + 'Err'; el.setAttribute('aria-describedby', err.id); }
+  return ok;
+}
+form.querySelectorAll('input,select').forEach(el => {
+  el.addEventListener('blur', () => { if (el.value) check(el); });
+  el.addEventListener('input', () => { if (el.closest('.field')?.classList.contains('bad')) check(el); });
+});
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const fields = [...form.querySelectorAll('.field input,.field select')];
+  const bad = fields.filter(el => !check(el));
+  if (bad.length) { bad[0].focus(); bad[0].scrollIntoView({block:'center', behavior:'smooth'}); toast('فيه حقول ناقصة، راجعها'); return; }
+  const t = totals();
+  const order = {
+    no: 'MJ-' + String(Date.now()).slice(-6),
+    date: Date.now(),
+    items: cart, sub, save, shipFee: t.ship, cod: t.cod, total: t.total,
+    name: $('fName').value.trim(), phone: $('fPhone').value, city: $('fCity').value,
+    district: $('fDistrict').value.trim(), street: $('fStreet').value.trim(),
+    ship: document.querySelector('input[name=ship]:checked').value,
+    pay: document.querySelector('input[name=pay]:checked').value
+  };
+  try { sessionStorage.setItem('mjnna-order', JSON.stringify(order)); } catch(err){}
+  saveCart([]);
+  location.href = 'order.html';
+});
+
+const toastEl = $('toast');
+let tt;
+function toast(msg){
+  toastEl.querySelector('span').textContent = msg;
+  toastEl.classList.add('show'); clearTimeout(tt);
+  tt = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>

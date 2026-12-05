@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تم استلام طلبك | مجنة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-900:#17474f;
+  --teal-700:#1f6b73;
+  --mint:#2ecea0;
+  --mint-soft:#6dddbd;
+  --mint-50:#e8f8f2;
+  --ink:#151515;
+  --graphite:#4d4d4d;
+  --slate:#6b6b6b;
+  --mist:#e5e7eb;
+  --bone:#f3f4f5;
+  --paper:#ffffff;
+  --sale:#c8372d;
+  --r-card:16px; --r-tile:20px; --r-pill:999px;
+  --max:1280px; --gutter:24px;
+  --font:'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--teal-700);outline-offset:2px;border-radius:6px}
+svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
+
+/* ===== شريط الإعلان ===== */
+.announce{background:var(--mint);color:#0b2e2a;font-size:13px;font-weight:500}
+.announce .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.announce p{margin:0;display:flex;align-items:center;gap:8px}
+.announce nav{display:flex;gap:20px}
+.announce nav a{display:flex;align-items:center;gap:6px}
+.announce svg.lucide{width:16px;height:16px}
+
+/* ===== الهيدر ===== */
+header.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--mist)}
+.head-row{display:flex;align-items:center;gap:24px;min-height:76px}
+.logo{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:14px;background:var(--teal-900)}
+.logo img{width:40px;height:auto}
+.search{flex:1;display:flex;align-items:center;height:48px;border:1.5px solid var(--teal-900);border-radius:var(--r-pill);overflow:hidden;background:var(--paper)}
+.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;padding-inline:20px;height:100%;background:transparent}
+.search input::placeholder{color:var(--slate)}
+.search button{height:100%;border:0;background:var(--teal-900);color:#fff;padding-inline:22px;display:flex;align-items:center;gap:8px;font-weight:500}
+.actions{display:flex;align-items:center;gap:6px}
+.act{display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:500;position:relative}
+.act:hover{background:var(--bone)}
+.act svg.lucide{width:22px;height:22px}
+.count{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--mint);color:#0b2e2a;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.count[data-n="0"]{display:none}
+.cat-nav{border-top:1px solid var(--mist)}
+.cat-nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-height:48px}
+.cat-nav .wrap::-webkit-scrollbar{display:none}
+.cat-nav a{white-space:nowrap;padding:6px 12px;border-radius:var(--r-pill);font-size:14px;font-weight:500;color:var(--graphite)}
+.cat-nav a:hover{background:var(--bone);color:var(--ink)}
+.cat-nav a.all{background:var(--teal-900);color:#fff;display:flex;align-items:center;gap:6px}
+.cat-nav a.on{background:var(--mint-50);color:var(--teal-900)}
+
+/* ===== أزرار ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding-inline:26px;border-radius:var(--r-pill);font-weight:600;font-size:15px;border:1.5px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn-mint{background:var(--mint);color:#0b2e2a}
+.btn-mint:hover{background:var(--mint-soft)}
+.btn-dark{background:var(--teal-900);color:#fff}
+.btn-dark:hover{background:var(--teal-700)}
+.btn-line{border-color:var(--mist);background:var(--paper)}
+.btn-line:hover{border-color:var(--ink)}
+
+
+.done-wrap{max-width:760px;margin:40px auto 0}
+.hero-ok{text-align:center;padding:36px 24px;background:var(--mint-50);border-radius:var(--r-tile)}
+.hero-ok .ic{width:76px;height:76px;border-radius:50%;background:var(--mint);color:#0b2e2a;display:grid;place-items:center;margin:0 auto 16px}
+.hero-ok .ic svg.lucide{width:38px;height:38px;stroke-width:2.2}
+.hero-ok h1{margin:0 0 6px;font-size:28px;line-height:1.3}
+.hero-ok p{margin:0;color:var(--graphite)}
+.hero-ok .no{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--paper);border-radius:var(--r-pill);padding:8px 16px;font-size:14px}
+.hero-ok .no b{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.hero-ok .no button{border:0;background:none;padding:2px;color:var(--teal-700);display:grid;place-items:center}
+.hero-ok .no svg.lucide{width:16px;height:16px}
+
+/* مراحل التوصيل */
+.track{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:13px;color:var(--slate)}
+.track li{position:relative;display:grid;justify-items:center;gap:8px}
+.track li::before{content:"";position:absolute;top:17px;inset-inline-start:50%;width:100%;height:2px;background:var(--mist);z-index:0}
+.track li:last-child::before{display:none}
+.track li.on::before{background:var(--mint)}
+.track span{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--paper);border:2px solid var(--mist);display:grid;place-items:center}
+.track span svg.lucide{width:17px;height:17px}
+.track .on span,.track .now span{border-color:var(--mint);background:var(--mint);color:#0b2e2a}
+.track .now{color:var(--ink);font-weight:600}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.box{border:1px solid var(--mist);border-radius:var(--r-card);padding:20px;min-width:0}
+.box h2{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
+.box h2 svg.lucide{width:18px;height:18px;color:var(--teal-700)}
+.box p{margin:0 0 4px;font-size:14px;color:var(--graphite)}
+.box p b{color:var(--ink)}
+.box.wide{grid-column:1/-1}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.items li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.items .ph{width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--bone)}
+.items .ph img{width:100%;height:100%;object-fit:cover}
+.items b{display:block;font-size:14px;font-weight:500}
+.items small{font-size:12px;color:var(--slate)}
+.items .t{font-weight:700;font-size:14px;white-space:nowrap}
+.rows{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--mist);display:grid;gap:8px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows dt{color:var(--graphite)}
+.rows dd{margin:0;font-weight:600}
+.rows .grand{padding-top:10px;border-top:1px solid var(--mist);font-size:16px}
+.rows .grand dd{font-size:20px}
+.next{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.empty{text-align:center;padding:56px 20px;border:1px dashed var(--mist);border-radius:var(--r-tile);margin-top:24px}
+.empty h1{margin:0 0 6px;font-size:22px}
+.empty p{margin:0 0 20px;color:var(--slate)}
+
+/* ===== الفوتر ===== */
+footer.site{margin-top:72px;background:var(--teal-900);color:#dbe9e7}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px;padding-block:48px 32px}
+.foot>*{min-width:0}
+.foot h3{margin:0 0 14px;color:#fff;font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot .about img{height:52px;width:auto;margin-bottom:14px}
+.foot .about p{margin:0;font-size:14px;max-width:34ch}
+.news{display:flex;height:46px;border-radius:var(--r-pill);background:#fff;overflow:hidden;margin-top:6px}
+.news input{flex:1;min-width:0;width:0;border:0;outline:0;font:inherit;padding-inline:16px;color:var(--ink)}
+.news button{border:0;background:var(--mint);color:#0b2e2a;font-weight:600;padding-inline:18px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-block:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:10px 18px;font-size:14px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg.lucide{color:var(--mint)}
+
+
+@media (max-width:900px){ :root{--gutter:16px} .foot{grid-template-columns:1fr 1fr} .act .lbl{display:none} }
+@media (max-width:640px){
+  .announce nav{display:none}
+  .announce .wrap{justify-content:center}
+  .head-row{flex-wrap:wrap;gap:8px 12px;padding-block:10px;min-height:0}
+  header.site{position:static}
+  .logo{order:1;width:44px;height:44px;border-radius:12px}
+  .logo img{width:32px}
+  .actions{order:2;margin-inline-start:auto}
+  .search{order:3;flex-basis:100%;height:44px}
+  .search button span{display:none}
+  .search button{padding-inline:16px}
+  .act{padding:8px}
+  .act.acc-link{display:none}
+  .done-wrap{margin-top:20px}
+  .hero-ok{padding:28px 18px}
+  .hero-ok h1{font-size:22px}
+  .track{font-size:11.5px}
+  .cards{grid-template-columns:1fr}
+  .next .btn{flex:1}
+  .foot{grid-template-columns:1fr;gap:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <p><i data-lucide="truck"></i> توصيل لجميع مناطق المملكة · دفع آمن</p>
+    <nav aria-label="روابط سريعة">
+      <a href="index.html#seller"><i data-lucide="store"></i> سجّل كتاجر</a>
+      <a href="#"><i data-lucide="headphones"></i> المساعدة</a>
+      <a href="#">SAR · العربية</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap head-row">
+    <a class="logo" href="index.html"><img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة - الرئيسية" width="40" height="33"></a>
+    <form class="search" role="search" action="category.html">
+      <label class="sr" for="q">ابحث في أزياء مجنة</label>
+      <input id="q" name="q" type="search" placeholder="ابحث عن فستان، حذاء، حقيبة، ساعة…">
+      <button type="submit"><i data-lucide="search"></i><span>بحث</span></button>
+    </form>
+    <div class="actions">
+      <a class="act acc-link" href="#"><i data-lucide="user"></i><span class="lbl">دخول / تسجيل</span></a>
+      <a class="act" href="#" aria-label="المفضلة"><i data-lucide="heart"></i><span class="count" id="wishCount" data-n="0">0</span></a>
+      <a class="act" href="cart.html" aria-label="السلة"><i data-lucide="shopping-bag"></i><span class="lbl">السلة</span><span class="count" id="cartCount" data-n="0">0</span></a>
+    </div>
+  </div>
+  <nav class="cat-nav" aria-label="الأقسام">
+    <div class="wrap">
+      <a class="all" href="index.html#cats"><i data-lucide="menu"></i> كل الأقسام</a>
+      <a href="category.html?d=women">نسائي</a>
+      <a href="category.html?d=men">رجالي</a>
+      <a href="category.html?d=kids">أطفال</a>
+      <a href="category.html?c=clothing">ملابس</a>
+      <a href="category.html?c=shoes">أحذية</a>
+      <a href="category.html?c=bags">حقائب</a>
+      <a href="category.html?c=watches">ساعات</a>
+      <a href="category.html?c=jewelry">مجوهرات</a>
+      <a href="category.html?c=eyewear">نظارات</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="done-wrap" id="page"></div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="about">
+      <img src="https://mjnna.com/store/image/catalog/logo2021new.png" alt="مجنة">
+      <p>وجهتك للأزياء والإكسسوارات للرجال والنساء والأطفال.</p>
+    </div>
+    <div>
+      <h3>معلومات</h3>
+      <ul><li><a href="#">من نحن</a></li><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">سياسة الاسترجاع</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">أسئلة عامة</a></li></ul>
+    </div>
+    <div>
+      <h3>حسابي</h3>
+      <ul><li><a href="#">حسابي</a></li><li><a href="#">الطلبات</a></li><li><a href="#">التحميلات</a></li><li><a href="#">المسترجعات</a></li><li><a href="index.html#seller">سجّل كتاجر</a></li></ul>
+    </div>
+    <div>
+      <h3>وصلتك الإطلالات الجديدة أولًا</h3>
+      <p style="margin:0;font-size:14px">اشترك في نشرتنا البريدية لتصلك أحدث الأزياء والعروض.</p>
+      <form class="news" onsubmit="event.preventDefault();toast('تم الاشتراك، شكرًا لك')">
+        <label class="sr" for="em">البريد الإلكتروني</label>
+        <input id="em" type="email" placeholder="بريدك الإلكتروني" required>
+        <button type="submit">اشترك</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 مجنة. جميع الحقوق محفوظة.</span>
+    <span>الأسعار شاملة ضريبة القيمة المضافة</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="check-circle-2"></i><span></span></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="store.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+let o = null;
+try { o = JSON.parse(sessionStorage.getItem('mjnna-order')); } catch(e){}
+
+if (!o) {
+  $('page').innerHTML = `<div class="empty"><h1>ما فيه طلب حديث</h1><p>لما تأكّد طلب من السلة بتظهر تفاصيله هنا.</p><a class="btn btn-dark" href="category.html">ابدأ التسوق</a></div>`;
+} else {
+  const fmt = d => new Date(d).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', {weekday:'long', day:'numeric', month:'long'});
+  const day = 864e5;
+  const eta = o.ship === 'exp' ? fmt(o.date + day) : fmt(o.date + 2 * day) + ' – ' + fmt(o.date + 4 * day);
+  const PAY = {card:'مدى / بطاقة ائتمانية', apple:'Apple Pay', cod:'الدفع عند الاستلام'};
+  const first = o.name.split(/\s+/)[0];
+  $('page').innerHTML = `
+    <section class="hero-ok">
+      <div class="ic"><i data-lucide="check"></i></div>
+      <h1>شكرًا ${esc(first)}، تم استلام طلبك</h1>
+      <p>بنرسل لك رسالة على جوالك ${o.phone ? '(' + esc(o.phone) + ')' : ''} أول ما يُشحن الطلب.</p>
+      <span class="no">رقم الطلب: <b id="orderNo">${esc(o.no)}</b><button type="button" id="copy" aria-label="نسخ رقم الطلب"><i data-lucide="copy"></i></button></span>
+    </section>
+
+    <ol class="track" aria-label="حالة الطلب">
+      <li class="now"><span><i data-lucide="check"></i></span>تم الطلب</li>
+      <li><span><i data-lucide="package"></i></span>قيد التجهيز</li>
+      <li><span><i data-lucide="truck"></i></span>تم الشحن</li>
+      <li><span><i data-lucide="home"></i></span>تم التوصيل</li>
+    </ol>
+
+    <div class="cards">
+      <section class="box"><h2><i data-lucide="calendar-days"></i> موعد التوصيل المتوقع</h2><p><b>${eta}</b></p><p>${o.ship === 'exp' ? 'توصيل سريع' : 'توصيل عادي'}</p></section>
+      <section class="box"><h2><i data-lucide="map-pin"></i> عنوان التوصيل</h2><p><b>${esc(o.name)}</b></p><p>${esc(o.city)}، حي ${esc(o.district)}</p><p>${esc(o.street)}</p></section>
+      <section class="box wide"><h2><i data-lucide="shopping-bag"></i> المنتجات</h2>
+        <ul class="items">${o.items.map(l => { const p = CATALOG[l.id]; if (!p) return ''; const opts = [l.color, l.size].filter(Boolean).join(' · ');
+          return `<li><span class="ph"><img src="${p.img}" alt=""></span><div><b>${esc(p.name)}</b><small>الكمية: ${l.qty}${opts ? ' · ' + esc(opts) : ''}</small></div><span class="t">${sar(p.price * l.qty)} ر.س</span></li>`; }).join('')}</ul>
+        <dl class="rows">
+          <div><dt>المجموع</dt><dd>${sar(o.sub)} ر.س</dd></div>
+          <div><dt>الشحن</dt><dd>${o.shipFee ? sar(o.shipFee) + ' ر.س' : 'مجاني'}</dd></div>
+          ${o.cod ? `<div><dt>رسوم الدفع عند الاستلام</dt><dd>${sar(o.cod)} ر.س</dd></div>` : ''}
+          <div class="grand"><dt>الإجمالي</dt><dd>${sar(o.total)} ر.س</dd></div>
+          <div><dt>طريقة الدفع</dt><dd>${PAY[o.pay] || ''}</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="next">
+      <a class="btn btn-mint" href="category.html">متابعة التسوق</a>
+      <a class="btn btn-line" href="index.html">الصفحة الرئيسية</a>
+    </div>`;
+  $('copy').onclick = () => { navigator.clipboard?.writeText(o.no).then(() => toast('تم نسخ رقم الطلب'), () => {}); };
+}
+if (window.lucide) lucide.createIcons();
+
+const toastEl = $('toast');
+let tt;
+function toast(msg){
+  toastEl.querySelector('span').textContent = msg;
+  toastEl.classList.add('show'); clearTimeout(tt);
+  tt = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
